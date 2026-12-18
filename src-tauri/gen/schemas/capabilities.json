@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"KSAN only needs the basic window permissions.","local":true,"windows":["main"],"permissions":["core:default"]}}
