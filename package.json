@@ -1,0 +1,14 @@
+{
+  "name": "ksan",
+  "private": true,
+  "version": "2.3.0",
+  "description": "Build tooling for the KSAN desktop app. The website itself needs none of this.",
+  "scripts": {
+    "tauri": "tauri",
+    "app": "tauri dev",
+    "build:app": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

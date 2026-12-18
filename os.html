@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="KSAN: a personal operating system for notes, builds and machines.">
+  <meta name="theme-color" content="#e8e7e2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="os — ksan">
+  <meta property="og:description" content="KSAN: a personal operating system for notes, builds and machines.">
+  <meta property="og:type" content="website">
+  <title>os — ksan</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="KSAN">
+  <script>try{var A=sessionStorage.getItem('archive-auth');if(A!=='1'&&!(A==='guest'&&false))location.replace(A==='guest'?'guest.html':'index.html');if(A==='guest')document.documentElement.dataset.guest='1';var K=localStorage.getItem('ksan.skin');if(K)document.documentElement.dataset.skin=K;var d=document.documentElement,t=localStorage.getItem('archive-theme'),s=JSON.parse(localStorage.getItem('ksan.settings')||'{}');if(t)d.dataset.theme=t;if(s.accent&&s.accent!=='orange')d.dataset.accent=s.accent;if(s.motion==='reduce')d.dataset.motion='reduce'}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="skins.css">
+  <link rel="stylesheet" href="os.css">
+  <link rel="stylesheet" href="term.css">
+  <link rel="stylesheet" href="os3.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <a class="brand" href="desktop.html" aria-label="KSAN home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">ksan</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="desktop.html">Desktop</a>
+      <a href="journal.html">Journal</a>
+      <a href="projects.html">Projects</a>
+      <a href="garage.html">Garage</a>
+      <a href="academics.html">Academics</a>
+      <a href="os.html" aria-current="page">OS</a>
+      <a href="klinux.html">KLinux</a>
+      <a href="apps/casino/index.html">1337(c) Lounge</a>
+    </nav>
+    <div class="tray">
+      <span class="tray-status"><span class="dot"></span>nominal</span>
+      <button class="icon-btn tray-search" type="button" data-search aria-label="Open command palette (Ctrl K)" title="Search · Ctrl K">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="kbd">Ctrl K</span>
+      </button>
+      <button class="icon-btn" type="button" data-bell aria-label="Notifications" aria-expanded="false" aria-controls="notif-panel" title="Notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><b class="bell-n" data-bell-n hidden></b>
+      </button>
+      <span data-clock></span>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light or dark theme" title="Theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn" type="button" data-signout aria-label="Sign out" title="Sign out">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/></svg>
+      </button>
+    </div>
+  </header>
+
+  
+  <main id="main" class="os" data-os tabindex="-1" aria-label="KSAN OS desktop">
+    <h1 class="sr-only">KSAN OS</h1>
+    <div class="os-clock" aria-hidden="true"><b data-os-time>--:--</b><span data-os-date></span></div>
+    <nav class="os-icons" data-icons aria-label="Desktop shortcuts"></nav>
+    <aside class="widgets" data-widgets aria-label="Widgets"></aside>
+    <div class="os-layer" data-layer></div>
+    <nav class="dock" data-dock aria-label="Dock"></nav>
+    <svg class="plane" data-plane viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11.5 21 4l-5.5 16-3.2-6.3z"/><path d="m12.3 13.7 8.7-9.7"/></svg>
+  </main>
+
+  <ul class="ctx" data-ctx role="menu" aria-label="Desktop menu" hidden></ul>
+
+  <div class="palette" data-palette hidden>
+    <div class="pal-scrim" data-pal-scrim></div>
+    <div class="pal-box" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input data-pal-in type="text" maxlength="60" placeholder="Search apps, pages, actions and notes…" aria-label="Search" role="combobox" aria-expanded="true" aria-controls="pal-list" autocomplete="off" spellcheck="false"></div>
+      <ul class="pal-list" id="pal-list" data-pal-list role="listbox" aria-label="Results"></ul>
+      <div class="pal-foot"><span><b>↑↓</b> move</span><span><b>↵</b> open</span><span><b>esc</b> close</span></div>
+    </div>
+  </div>
+
+  <aside class="notif-panel" id="notif-panel" data-notif hidden aria-label="Notifications">
+    <header><b>Notifications</b><button type="button" class="btn small" data-notif-clear>Clear all</button></header>
+    <ul data-notif-list></ul>
+  </aside>
+  <div class="toasts" data-toasts aria-live="polite"></div>
+
+
+  <!-- ================= TASKBAR ================= -->
+  <footer class="taskbar">
+    <span class="taskbar-label">ws/05</span>
+    <div class="tasks" data-tasks></div>
+    <span class="taskbar-right" data-uptime>session 00:00:00</span>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="ksan-config.js" defer></script>
+  <script src="garage-data.js" defer></script>
+  <script src="car-sketch.js" defer></script>
+  <script src="radar.js" defer></script>
+  <script src="os-data.js" defer></script>
+  <script src="os.js" defer></script>
+  <script src="terminal.js" defer></script>
+</body>
+</html>

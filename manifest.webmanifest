@@ -1,0 +1,24 @@
+{
+  "name": "KSAN OS",
+  "short_name": "KSAN",
+  "description": "A personal operating system in a browser tab: terminal, apps, garage, projects and journal.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1114",
+  "theme_color": "#0f1114",
+  "orientation": "any",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "KSAN OS", "url": "./os.html", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Garage", "url": "./garage.html", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Demo", "url": "./demo.html", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}

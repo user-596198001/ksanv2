@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="KSAN: a personal operating system for notes, builds and machines.">
+  <meta name="theme-color" content="#e8e7e2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="M.A.J.I.N CB — ksan">
+  <meta property="og:description" content="KSAN: a personal operating system for notes, builds and machines.">
+  <meta property="og:type" content="website">
+  <title>M.A.J.I.N CB — ksan</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="KSAN">
+  <script>try{var A=sessionStorage.getItem('archive-auth');if(A!=='1'&&!(A==='guest'&&true))location.replace(A==='guest'?'guest.html':'index.html');if(A==='guest')document.documentElement.dataset.guest='1';var K=localStorage.getItem('ksan.skin');if(K)document.documentElement.dataset.skin=K;var d=document.documentElement,t=localStorage.getItem('archive-theme'),s=JSON.parse(localStorage.getItem('ksan.settings')||'{}');if(t)d.dataset.theme=t;if(s.accent&&s.accent!=='orange')d.dataset.accent=s.accent;if(s.motion==='reduce')d.dataset.motion='reduce'}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="skins.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <a class="brand" href="desktop.html" aria-label="KSAN home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">ksan</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="desktop.html">Desktop</a>
+      <a href="journal.html">Journal</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="garage.html">Garage</a>
+      <a href="academics.html">Academics</a>
+      <a href="os.html">OS</a>
+      <a href="klinux.html">KLinux</a>
+      <a href="apps/casino/index.html">1337(c) Lounge</a>
+    </nav>
+    <div class="tray">
+      <span class="tray-status"><span class="dot"></span>nominal</span>
+      <span data-clock></span>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light or dark theme" title="Theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn" type="button" data-signout aria-label="Sign out" title="Sign out">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="desktop no-icons">
+    <article class="win reader">
+      <div class="win-bar">
+        <span class="win-title">~/projects/majin-cb.txt</span>
+        <span class="win-meta">100% of phases complete</span>
+        <span class="win-ctrl"><button data-min aria-label="Minimize"></button><button data-max aria-label="Maximize"></button><button data-close aria-label="Close"></button></span>
+      </div>
+      <div class="prose">
+        <header class="post-head">
+          <div class="entry-head"><span class="date">PRJ-003</span><span class="pill gold">1st place</span></div>
+          <h1>M.A.J.I.N CB</h1>
+          <p style="margin:14px 0 0;color:var(--muted)">Landing-gear position, actuation and warning system on a 3D-printed F-22: three ESP32s, three gear servos, a touch-screen controller and a camera. Took 1st place.</p>
+        </header>
+        <ol class="phases"><li class="done">Proposal & logic</li><li class="done">Breadboard</li><li class="done">Firmware v1</li><li class="done">Airframe print</li><li class="done">Upgrade build</li><li class="done">Competition</li></ol>
+
+        <div class="gold-banner"><b>1st place</b><span>Upgraded build, competition demo, December 2026</span><a class="btn" href="majin.html">Launch the virtual M.A.J.I.N CB →</a></div>
+        <h2>What it is</h2>
+        <p><b>M.A.J.I.N CB</b> (Monitoring &amp; Actuation Joint Interface Control Board) models an aircraft landing-gear indication system on a 3D-printed F-22. A gear lever commands the gear, SG90 servos move the legs, microswitches confirm the main gear is down, and lamps report the result exactly the way a cockpit gear panel does.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 640 210" role="img" aria-label="Block diagram: selector and position switches feed the ESP32, which drives two servos, four status LEDs and a buzzer">
+            <g font-family="Geist Mono, monospace" font-size="11" fill="currentColor">
+              <g fill="none" stroke="currentColor" stroke-width="1.4">
+                <rect x="10" y="20" width="150" height="44" rx="8"/><rect x="10" y="84" width="150" height="44" rx="8"/><rect x="10" y="148" width="150" height="44" rx="8"/>
+                <rect x="250" y="62" width="140" height="88" rx="10" stroke-width="2"/>
+                <rect x="480" y="20" width="150" height="44" rx="8"/><rect x="480" y="84" width="150" height="44" rx="8"/><rect x="480" y="148" width="150" height="44" rx="8"/>
+                <path d="M160 42h60v50h30M160 106h90M160 170h60v-50h30M390 92h40v-50h50M390 106h90M390 120h40v50h50"/>
+              </g>
+              <text x="24" y="47">Gear selector · SPDT</text><text x="24" y="111">Position switch A</text><text x="24" y="175">Position switch B</text>
+              <text x="272" y="100" font-size="13" font-weight="600">ESP32</text><text x="272" y="120" fill-opacity=".6">WROOM-32</text>
+              <text x="494" y="47">SG90 servo ×2</text><text x="494" y="111">Status LEDs ×4</text><text x="494" y="175">Active buzzer</text>
+            </g>
+            <circle cx="390" cy="106" r="3" fill="#ff4f00"/>
+          </svg>
+          <figcaption>FIG. 01: system overview. Inputs on the left, outputs on the right.</figcaption>
+        </figure>
+        <h2>The upgrade that won</h2>
+        <table class="spec-table">
+          <tr><th>Controllers</th><td>Three ESP32s: U1 hub (DevKit V1) owns the gear; U2 2.8 in touch display; U3 ESP32-CAM watching the undercarriage</td></tr>
+          <tr><th>Gear</th><td>Three SG90 servos (nose, left main, right main), 5 ms per degree, 0.45 s travel</td></tr>
+          <tr><th>Inputs</th><td>Gear lever, power switch, fault-inject switch, two position microswitches, touch screen</td></tr>
+          <tr><th>Indication</th><td>Blue, yellow, three greens and red, plus sounds through a speaker on U2</td></tr>
+          <tr><th>Links</th><td>ESP-NOW between U1 and U2 with a CRC on every packet; MJPEG video from U3; read-only phone dashboard</td></tr>
+          <tr><th>Testing</th><td>43 simulated checks and a 4,000-event randomised run on U1, 61 checks on U2</td></tr>
+        </table>
+        <h2>Indication logic</h2>
+        <p class="callout mono">BLUE = <span class="ov">C</span> · RED = C · <span class="ov">A · B · <span class="ov">F</span></span> = C · (<span class="ov">A</span> + <span class="ov">B</span> + F)</p>
+        <p>C is the commanded position, A and B the position switches, F an injected fault. Red only ever lights when the gear is commanded down and not confirmed, which a randomised test of 4,000 events confirmed.</p>
+        <p><a class="btn" href="majin.html">Open the virtual copy: run the lever, inject a fault, browse the firmware →</a></p>
+      </div>
+      <nav class="pager" aria-label="More projects">
+        <a href="projects.html"><span>← back</span>All projects</a>
+        <a href="project-esp32-radar.html"><span>next →</span>ESP32 sweeping radar + Wi-Fi dashboard</a>
+      </nav>
+    </article>
+  </main>
+
+  <!-- ================= TASKBAR ================= -->
+  <footer class="taskbar">
+    <span class="taskbar-label">ws/03</span>
+    <div class="tasks" data-tasks></div>
+    <span class="taskbar-right" data-uptime>session 00:00:00</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="KSAN: a personal operating system for notes, builds and machines.">
+  <meta name="theme-color" content="#e8e7e2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="ksan">
+  <meta property="og:description" content="KSAN: a personal operating system for notes, builds and machines.">
+  <meta property="og:type" content="website">
+  <title>ksan</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="KSAN">
+  <script>try{var K=localStorage.getItem('ksan.skin');if(K)document.documentElement.dataset.skin=K;var d=document.documentElement,t=localStorage.getItem('archive-theme'),s=JSON.parse(localStorage.getItem('ksan.settings')||'{}');if(t)d.dataset.theme=t;if(s.accent&&s.accent!=='orange')d.dataset.accent=s.accent;if(s.motion==='reduce')d.dataset.motion='reduce'}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="skins.css">
+  <link rel="stylesheet" href="splash.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="KSAN home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">ksan</span></a>
+    <div class="tray">
+      
+      <span data-clock></span>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light or dark theme" title="Theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  
+  <div class="splash" data-splash role="dialog" aria-modal="true" aria-label="KSAN">
+    <div class="sp-sweep" aria-hidden="true"></div>
+    <div class="sp-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="sp-cross" data-cross aria-hidden="true"><i class="h"></i><i class="v"></i><span data-cross-read>X 0000 · Y 0000</span></div>
+    <div class="sp-c tl" aria-hidden="true"><b>KSAN</b><span>sys / entrance</span></div>
+    <div class="sp-c tr" aria-hidden="true"><b data-sp-utc>--:--:--Z</b><span data-sp-date></span></div>
+    <div class="sp-c bl" aria-hidden="true"><ol class="sp-log" data-sp-log></ol></div>
+    <div class="sp-c br" aria-hidden="true"><b>build 2026.12</b><span>ws/00</span></div>
+    <aside class="sp-side l" aria-hidden="true"><b class="sp-h">Modules</b><ul class="sp-mods" data-sp-mods></ul></aside>
+    <aside class="sp-side r" aria-hidden="true"><b class="sp-h">Telemetry</b>
+      <svg class="sp-hsi" viewBox="0 0 120 120" data-sp-hsi><circle cx="60" cy="60" r="54"/><g data-sp-rose></g><path class="sp-ac" d="M60 40v34M48 56h24M54 72h12"/></svg>
+      <dl class="sp-tel" data-sp-tel></dl></aside>
+    <div class="sp-ticker" aria-hidden="true"><div data-sp-tick></div></div>
+    <div class="sp-core">
+      <svg class="sp-mark" viewBox="0 0 64 64" aria-hidden="true"><rect class="sp-sq" x="6" y="6" width="52" height="52" rx="15"/><circle class="sp-dot" cx="44.5" cy="44.5" r="7.5"/></svg>
+      <h1 class="sp-word" data-word aria-label="KSAN"><span>K</span><span>S</span><span>A</span><span>N</span></h1>
+      <p class="sp-tag" data-sp-tag>KSAN OS · personal operating system</p>
+      <p class="sp-ver"><span>v4.0</span><span>build 2026.12</span><span>42 apps</span><span>offline-ready</span></p>
+      <div class="sp-bar" aria-hidden="true"><i data-sp-bar></i></div>
+      <button class="sp-enter" type="button" data-enter>Press <kbd>Enter</kbd> or click to continue</button>
+    </div>
+  </div>
+
+  <main id="main" class="dialog-wrap signin-wrap">
+    <section class="win signin" aria-label="Sign in">
+      <div class="win-body">
+        <div class="signin-head"><span class="brand-mark" aria-hidden="true"></span></div>
+        <form data-signin autocomplete="off" novalidate>
+          <input class="input" name="username" type="text" placeholder="username" aria-label="Username" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" required>
+          <input class="input" name="password" type="password" placeholder="password" aria-label="Password" autocomplete="off" maxlength="128" required>
+          <div class="signin-row">
+            <a class="btn demo-btn" href="demo.html" aria-label="View the KSAN OS demo">Demo <span aria-hidden="true">↗</span></a>
+            <button class="btn guest-btn" type="button" data-guest-in aria-label="Continue as guest: games and projects only">Guest</button>
+            <button class="btn primary" type="submit" aria-label="Sign in">→</button>
+          </div>
+          <p class="signin-msg" data-msg aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ================= TASKBAR ================= -->
+  <footer class="taskbar">
+    <span class="taskbar-label">ws/00</span>
+    <div class="tasks" data-tasks></div>
+    <span class="taskbar-right" data-uptime>session 00:00:00</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

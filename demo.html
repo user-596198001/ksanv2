@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KSAN OS — the whole workspace in one browser tab</title>
+  <meta name="description" content="KSAN OS is a complete desktop in a browser tab: 42 apps, a real terminal, a GNOME-style Linux desktop, chess with Stockfish analysis, a provably fair casino, and it works offline. No installs, no accounts.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="KSAN OS">
+  <meta property="og:description" content="The whole workspace. One browser tab. Works offline.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="term.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="lnav" data-lnav>
+    <div class="lnav-in">
+      <a class="lnav-brand" href="#top"><span class="mark" aria-hidden="true"></span>KSAN OS</a>
+      <nav aria-label="Sections"><a href="#tour">Tour</a><a href="#klinux">KLinux</a><a href="#terminal">Terminal</a><a href="#chess">Chess</a><a href="#casino">Casino</a><a href="#privacy">Privacy</a></nav>
+      <div class="lnav-cta"><a class="lnav-link" href="index.html">Sign in</a><a class="pill" href="#terminal">Try it</a></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================================================ HERO -->
+    <section class="hero" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <p class="eyebrow reveal">KSAN OS 3.4</p>
+      <h1 class="hero-title reveal">The whole workspace.<br><span>One browser tab.</span></h1>
+      <p class="hero-sub reveal">Windows, workspaces, a real terminal, a Linux desktop, a chess coach and a card room. Nothing to install. Works offline.</p>
+      <div class="hero-cta reveal">
+        <a class="pill big" href="index.html">Open KSAN OS</a>
+        <a class="textlink" href="#tour">Take the tour <span aria-hidden="true">›</span></a>
+      </div>
+
+      <div class="device" data-device aria-label="Animated preview of the KSAN OS desktop" role="img">
+        <div class="screen">
+          <div class="m-top"><span class="m-mark"></span><i></i><i></i><i></i><b class="m-clock" data-mclock>--:--</b></div>
+          <div class="m-desk">
+            <div class="m-icons"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="m-bigclock" data-mbig>--:--</div>
+            <div class="m-win m-term"><div class="m-bar"><span></span>ksh — tty1</div><pre data-mterm></pre></div>
+            <div class="m-win m-radar"><div class="m-bar"><span></span>radar.dash</div><canvas data-mradar></canvas></div>
+            <div class="m-win m-car"><div class="m-bar"><span></span>garage/</div><div class="m-carsvg" data-mcar></div><div class="m-pill">● Operational</div></div>
+            <div class="m-widgets"><div class="m-w"><b data-mclock2>--:--</b><span>clock</span></div><div class="m-w"><b>3</b><span>tasks</span></div><div class="m-w acc"><b>▲</b><span>priority</span></div></div>
+            <div class="m-toast">★ Achievement unlocked</div>
+          </div>
+          <div class="m-dock"><i class="a"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="stand" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="numbers" aria-label="At a glance">
+      <div class="num reveal"><b><span data-count-to="42">0</span></b><span>apps</span></div>
+      <div class="num reveal"><b><span data-cmd-count>180</span>+</b><span>terminal commands</span></div>
+      <div class="num reveal"><b><span data-count-to="4">0</span></b><span>workspaces</span></div>
+      <div class="num reveal"><b><span data-count-to="9">0</span></b><span>lounge games</span></div>
+      <div class="num reveal"><b><span data-count-to="34">0</span></b><span>Dojo challenges</span></div>
+      <div class="num reveal"><b>0</b><span>installs or accounts</span></div>
+    </section>
+
+    <!-- ============================================================ TOUR -->
+    <section class="x-sec" id="tour">
+      <header class="sec-head light reveal"><p class="eyebrow">The tour</p><h2>Everything you use.<br>In one place.</h2><p>KSAN OS feels like a desktop because it is one: real windows, a dock, workspaces and search, running entirely in your browser.</p></header>
+      <div class="x-bento">
+        <article class="x-card x-wide reveal">
+          <div class="x-copy"><h3>Windows that behave.</h3><p>Drag, resize and snap windows to halves or quarters. Spread work over four workspaces, see everything at once with the overview, and launch anything from the dock or Start.</p>
+            <ul class="x-keys"><li><kbd>Ctrl</kbd><kbd>K</kbd> search everything</li><li><kbd>Alt</kbd><kbd>Space</kbd> Start</li><li><kbd>F3</kbd> overview</li></ul></div>
+          <div class="x-wm" aria-hidden="true"><div class="x-w a"><i></i></div><div class="x-w b"><i></i></div><div class="x-w c"><i></i></div><div class="x-ws"><b class="on"></b><b></b><b></b><b></b></div></div>
+        </article>
+        <article class="x-card reveal">
+          <div class="x-ic" aria-hidden="true">⌘</div><h3>Search that finds things.</h3><p>One box for apps, files, notes, tasks, projects and settings. Type three letters and press Enter.</p>
+          <div class="x-pal" aria-hidden="true"><div class="x-q"><span data-palq>rad</span><i></i></div><ul data-pall><li></li><li></li><li></li></ul></div>
+        </article>
+        <article class="x-card reveal">
+          <div class="x-ic" aria-hidden="true">✓</div><h3>Plan the week.</h3><p>Tasks and reminders, a planner, habits, goals, a focus timer, quick notes and a journal. Your top priority sits on the desktop where you can't miss it.</p>
+        </article>
+        <article class="x-card reveal">
+          <div class="x-ic" aria-hidden="true">✈</div><h3>Built for the hangar.</h3><p>An aviation study centre plus electronics tools: METAR decoding, wind triangles, Ohm's law, resistor colour codes and truth tables, in apps and in the terminal.</p>
+        </article>
+        <article class="x-card reveal">
+          <div class="x-ic" aria-hidden="true">🎓</div><h3>Academics.</h3><p>Courses, grades and a running GPA, with counter labs for digital-electronics practice: a range counter and a MOD-N counter you can step through.</p>
+        </article>
+        <article class="x-card reveal">
+          <div class="x-ic" aria-hidden="true">✦</div><h3>An assistant that acts.</h3><p>Ask it to add a task, log an expense or find a note. Local mode works offline. Claude mode is optional and uses your own API key, kept only in your browser.</p>
+        </article>
+        <article class="x-card reveal">
+          <div class="x-ic" aria-hidden="true">▶</div><h3>KSAN TV.</h3><p>A throwback video site for your own clips. Uploads are saved in your browser's storage and never leave your device.</p>
+        </article>
+        <article class="x-card reveal">
+          <div class="x-ic" aria-hidden="true">⇩</div><h3>Back up in one file.</h3><p>Export your tasks, notes, files and settings to a single backup, and restore it in any browser.</p>
+        </article>
+        <article class="x-card x-wide x-apps reveal">
+          <div class="x-copy"><h3>42 apps, one system.</h3><p>They share one file system, one search index and one notification centre, so what you do in one shows up in the others.</p></div>
+          <ul class="x-applist" data-applist></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================ KLINUX -->
+    <section class="x-sec x-klinux" id="klinux">
+      <div class="beat">
+        <div class="beat-copy reveal"><p class="eyebrow">KLinux</p><h2>A Linux desktop,<br>inside your desktop.</h2><p>A GNOME-style shell with Activities, a dock, floating windows and a lock screen. Files, Terminal, Text Editor, Settings, System Monitor, Calculator and a browser, all sharing KSAN's file system.</p>
+          <ul class="x-list"><li><b>The Dojo:</b> 34 hands-on challenges across 10 tracks: Linux, Bash, Python (real tests, in your browser), C, Git, debugging, networking, permissions, secure coding and blue-team log work</li><li>Simulated security lab with network map and capture-the-flag puzzles</li><li>Snap, resize, minimise, maximise, quick settings, calendar</li><li><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>T</kbd> opens a terminal, <kbd>Super</kbd> opens Activities</li></ul>
+          <div class="hero-cta left"><a class="pill big" href="klinux.html">Boot KLinux</a></div></div>
+        <div class="beat-vis reveal">
+          <div class="x-gnome" aria-label="Illustration of the KLinux desktop" role="img">
+            <div class="g-top"><span>Activities</span><b data-gclock>--:--</b><span class="g-tray">▾ ◐ ▮</span></div>
+            <div class="g-dock"><i class="t"></i><i class="f"></i><i class="e"></i><i class="s"></i><i class="w"></i><i class="grid"></i></div>
+            <div class="g-win g-term"><div class="g-bar"><b>operator@klinux: ~</b><span>— ▢ ✕</span></div><pre data-gterm></pre></div>
+            <div class="g-win g-files"><div class="g-bar"><b>Files</b><span>— ▢ ✕</span></div><div class="g-fbody"><ul><li class="on">Home</li><li>Documents</li><li>Downloads</li><li>lab</li></ul><div class="g-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ GARAGE -->
+    <section class="beat" id="garage">
+      <div class="beat-copy reveal"><p class="eyebrow">Garage</p><h2>Every car,<br>drawn to spec.</h2><p>A showroom for the cars you own and the ones on your list. Profiles are drawn from real dimensions; stats come from spec sheets. Log maintenance, parts, mods and costs, and try paint colours in the paint shop.</p><div class="hero-cta left"><a class="textlink" href="garage.html">Open the garage ›</a></div></div>
+      <div class="beat-vis reveal"><div class="sk-stage" data-sketches aria-label="Vehicle sketches" role="img"></div><div class="sk-dots" data-skdots></div></div>
+    </section>
+
+    <!-- ============================================================ TERMINAL -->
+    <section class="term-sec" id="terminal">
+      <header class="sec-head light reveal"><p class="eyebrow">Terminal</p><h2>Power you can type.</h2><p>Pipes, scripts, tabs, history and <b data-cmd-count>180</b>+ commands. This one is live: try a chip, or type <code>help</code>.</p></header>
+      <div class="term-frame reveal">
+        <div class="tf-bar"><span class="dots"><i></i><i></i><i></i></span><b>ksh — demo</b><span class="tf-note">sandbox · sample data</span></div>
+        <div class="tf-body" data-sandbox></div>
+      </div>
+      <div class="chips reveal" role="group" aria-label="Try a command">
+        <button type="button" data-try="neofetch">neofetch</button>
+        <button type="button" data-try='truth "S & !N"'>truth table</button>
+        <button type="button" data-try="ohm V=12 R=470">ohm's law</button>
+        <button type="button" data-try="garage">garage</button>
+        <button type="button" data-try="banner KSAN">banner</button>
+        <button type="button" data-try="life 120">game of life</button>
+        <button type="button" data-try="help">all commands</button>
+      </div>
+    </section>
+
+    <!-- ============================================================ CHESS -->
+    <section class="x-sec" id="chess">
+      <div class="beat flip">
+        <div class="beat-copy reveal"><p class="eyebrow">Chess</p><h2>A grandmaster's<br>engine. A coach's voice.</h2><p>Stockfish 18 analyses every move the moment you make it. The coach names each move (brilliant to blunder), shows the best line with an arrow, and explains why in plain words.</p>
+          <ul class="x-list"><li>Step back through the game while it stays live</li><li>1, 3, 5 and 10 minute clocks, with increments</li><li>Play the bot, a friend on the same screen, or a friend live with an invite code</li></ul>
+          <div class="hero-cta left"><a class="pill big" href="chess.html">Play chess</a></div></div>
+        <div class="beat-vis reveal">
+          <div class="x-chess">
+            <div class="x-eval" aria-hidden="true"><i data-evalfill></i><b data-evaltxt>+0.3</b></div>
+            <div class="mini-board" data-miniboard aria-label="Chess position replaying a famous 1858 game" role="img"></div>
+            <div class="x-coach" aria-live="off"><small>Coach</small><p data-coach>White develops with tempo. Watch the e-file.</p><span class="x-tag" data-coachtag>good</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ CASINO -->
+    <section class="x-sec x-casino" id="casino">
+      <header class="sec-head light reveal"><p class="eyebrow x-gold">1337<sup>(c)</sup> Gambling Lounge</p><h2>Nine games.<br>Zero tricks.</h2><p>Five casino tables, three head-to-head games you can play against bots or pass and play on one device (Tongits, Mahjong and Dominoes) and Byte, a pocket pet that grows up in real time. A console-style blade menu ties it together, and every casino result can be checked.</p></header>
+      <div class="x-tables">
+        <a class="x-table reveal" href="apps/casino/index.html#blackjack"><img src="apps/casino/assets/icons/blackjack.svg" alt=""><b>Blackjack</b><small>3 to 2 · five seats · Lucky Lucky up to 200 to 1</small></a>
+        <a class="x-table bac reveal" href="apps/casino/index.html#baccarat"><img src="apps/casino/assets/icons/baccarat.svg" alt=""><b>EZ Baccarat</b><small>No commission · Dragon 7 · Panda 8</small></a>
+        <a class="x-table reveal" href="apps/casino/index.html#roulette"><img src="apps/casino/assets/icons/roulette.svg" alt=""><b>Roulette</b><small>European or American, every inside bet</small></a>
+        <a class="x-table slo reveal" href="apps/casino/index.html#slots"><img src="apps/casino/assets/icons/slots.svg" alt=""><b>Flight Deck Slots</b><small>3 reels · 5 lines</small></a>
+        <a class="x-table pli reveal" href="apps/casino/index.html#plinko"><img src="apps/casino/assets/icons/plinko.svg" alt=""><b>Plinko</b><small>8–16 rows · three risk levels</small></a>
+        <a class="x-table reveal" href="apps/casino/index.html#tongits"><img src="apps/casino/assets/icons/tongits.svg" alt=""><b>Tongits</b><small>Filipino rummy · 3 players · sapaw &amp; draw calls</small></a>
+        <a class="x-table bac reveal" href="apps/casino/index.html#mahjong"><img src="apps/casino/assets/icons/mahjong.svg" alt=""><b>Mahjong</b><small>136 tiles · pung, chow, kong · fan scoring</small></a>
+        <a class="x-table slo reveal" href="apps/casino/index.html#dominoes"><img src="apps/casino/assets/icons/dominoes.svg" alt=""><b>Dominoes</b><small>Double-six draw game · first to 100</small></a>
+        <a class="x-table pli reveal" href="apps/casino/index.html#pet"><img src="apps/casino/assets/icons/pet.svg" alt=""><b>Byte</b><small>Hatch it, raise it · 1 pet day = 3 hours</small></a>
+      </div>
+
+      <div class="x-fair reveal">
+        <div class="x-steps">
+          <h3>Provably fair, step by step.</h3>
+          <ol>
+            <li><b>Commit.</b> Before you bet, the table shows the SHA-256 hash of a secret server seed. The seed is now locked.</li>
+            <li><b>Play.</b> Each result comes from HMAC-SHA256 of that seed, your own client seed and a round number. Your bet never feeds in.</li>
+            <li><b>Verify.</b> Reveal the seed whenever you like. Hash it yourself, and every past shuffle, spin and drop recomputes exactly.</li>
+          </ol>
+        </div>
+        <div class="x-try" data-fairdemo>
+          <div class="x-row"><span>Seed hash (shown first)</span><code data-fh>…</code></div>
+          <div class="x-row"><span>Roulette result</span><b data-fr class="x-pocket">?</b></div>
+          <div class="x-row" data-fsrow hidden><span>Revealed seed</span><code data-fs></code></div>
+          <div class="x-row" data-fvrow hidden><span>Check</span><b data-fv></b></div>
+          <div class="x-btns"><button type="button" class="pill" data-fspin>Spin</button><button type="button" class="x-ghost" data-freveal disabled>Reveal &amp; verify</button><button type="button" class="x-ghost" data-fnew>New seed</button></div>
+          <p class="x-fine">This little wheel runs the same method in your browser right now.</p>
+        </div>
+      </div>
+
+      <div class="x-returns reveal">
+        <h3>Return to player, calculated.</h3>
+        <p class="x-fine">Figures are worked out from the rules and paytables (by exact enumeration where possible), not estimated from a sample. Over many rounds, this is how much of every bet comes back on average.</p>
+        <div class="x-rtp" data-rtp>
+          <div><span>Blackjack, main bet</span><b style="--v:.994">≈ 99.4%</b><small>perfect basic strategy</small></div>
+          <div><span>Baccarat, Banker</span><b style="--v:.9898">98.98%</b></div>
+          <div><span>Baccarat, Player</span><b style="--v:.9876">98.76%</b></div>
+          <div><span>Plinko</span><b style="--v:.987">98.5–99.0%</b><small>depends on rows and risk</small></div>
+          <div><span>Roulette, single zero</span><b style="--v:.973">97.30%</b></div>
+          <div><span>Flight Deck Slots</span><b style="--v:.965">96.50%</b></div>
+          <div><span>Lucky Lucky side bet</span><b style="--v:.9605">96.05%</b></div>
+          <div><span>Roulette, double zero</span><b style="--v:.9474">94.74%</b></div>
+          <div><span>Baccarat, Dragon 7</span><b style="--v:.9239">92.39%</b></div>
+          <div><span>Baccarat, Panda 8</span><b style="--v:.8981">89.81%</b></div>
+        </div>
+        <p class="x-fine x-note">Play chips only. They have no cash value and can't be bought, sold or cashed out. Each table shows live statistics so you can watch results settle toward these numbers.</p>
+        <div class="hero-cta"><a class="pill big x-goldbtn" href="apps/casino/index.html">Enter the Lounge</a></div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================ MAJIN CB -->
+    <section class="x-sec" id="majin">
+      <div class="beat">
+        <div class="beat-copy reveal"><p class="eyebrow x-gold">MAJIN CB · 1st place</p><h2>The winning build,<br>running in a tab.</h2><p>A nose landing-gear position, actuation and warning system built on three ESP32 boards, which took first place in the December 2026 competition. The showcase runs a virtual copy of the real firmware logic: move the gear lever, inject a fault, run the built-in test, and watch the handheld UI and phone dashboard react.</p>
+          <ul class="x-list"><li>Same timings as the hardware: 5 ms per degree, settle, flash rates</li><li>Serial monitor, truth table, wiring and logic figures</li><li>An honest test table, including what didn't work on the day</li></ul>
+          <div class="hero-cta left"><a class="pill big x-goldbtn" href="majin.html">Run the virtual copy</a></div></div>
+        <div class="beat-vis reveal"><div class="x-medal" aria-hidden="true"><b>1</b><span>st place</span></div></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ SKINS -->
+    <section class="x-sec" id="skins">
+      <header class="sec-head light reveal"><p class="eyebrow">Skins</p><h2>Five looks.<br>One palette button.</h2><p>Each one nods to software you might remember: a blue-sky desktop, console blades, glossy pinstripes, grey bevels and a handheld wave menu. They're original drawings, not copies, and the animated ones only move what the graphics chip can move cheaply.</p></header>
+      <div class="x-skins reveal">
+        <figure><i style="background:linear-gradient(180deg,#1f5fd6 0 30%,#7fb8ff 30% 62%,#4d9a2f 62%)"></i><figcaption><b>Meadow</b>blue sky, green hill</figcaption></figure>
+        <figure><i style="background:linear-gradient(110deg,#262a2f 0 40%,#a6e05a 40% 58%,#16191c 58%)"></i><figcaption><b>Blade</b>console dashboard</figcaption></figure>
+        <figure><i style="background:radial-gradient(circle at 18% 22%,#e0443a 0 5%,transparent 6%),radial-gradient(circle at 30% 22%,#e3a51c 0 5%,transparent 6%),radial-gradient(circle at 42% 22%,#3fa52f 0 5%,transparent 6%),repeating-linear-gradient(180deg,#ededed 0 2px,#fafafa 2px 4px)"></i><figcaption><b>Gel</b>glossy pinstripe</figcaption></figure>
+        <figure><i style="background:linear-gradient(180deg,#000085 0 22%,#c3c3c3 22% 70%,#0f7f7f 70%)"></i><figcaption><b>Chisel</b>grey bevels</figcaption></figure>
+        <figure><i style="background:radial-gradient(120% 40% at 50% 62%,rgba(207,230,255,.55) 0 5%,transparent 6%),linear-gradient(170deg,#1d4f9a,#050f20)"></i><figcaption><b>Ribbon</b>handheld wave</figcaption></figure>
+      </div>
+      <p class="x-fine reveal" style="text-align:center">Just visiting? The sign-in screen has a <b>Guest</b> button: a lite session with the games, the projects and the MAJIN CB showcase.</p>
+    </section>
+
+    <!-- ============================================================ OFFLINE -->
+    <section class="x-sec" id="offline">
+      <div class="x-split">
+        <div class="reveal"><p class="eyebrow">Install &amp; offline</p><h2 class="x-h2">Install it like an app.<br>Use it on a plane.</h2><p class="x-lead">KSAN OS installs from the browser onto your desktop or phone home screen. After the first visit, the whole system is cached, so it opens and runs with no connection.</p></div>
+        <ol class="x-steps2 reveal">
+          <li><b>1</b><span>Open KSAN in Chrome, Edge or Safari.</span></li>
+          <li><b>2</b><span>Choose <em>Install app</em> (or <em>Add to Home Screen</em> on iPhone).</span></li>
+          <li><b>3</b><span>Launch it from your dock. Online or not.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================ PRIVACY -->
+    <section class="x-sec x-privacy" id="privacy">
+      <header class="sec-head light reveal"><p class="eyebrow">Privacy</p><h2>Your data stays<br>on your device.</h2></header>
+      <div class="x-pgrid">
+        <div class="reveal"><h3>No accounts. No servers.</h3><p>Everything you create is saved in your browser's own storage. There's nothing to sign up for and no database somewhere else holding your notes.</p></div>
+        <div class="reveal"><h3>No trackers.</h3><p>No analytics, no ad scripts. The only outside requests are web fonts, plus weather, web lookups and Claude when you use them.</p></div>
+        <div class="reveal"><h3>Honest about the lock.</h3><p>The sign-in screen is a simple privacy gate that runs in your browser. It keeps casual eyes out; it is not account security. Keep real secrets elsewhere.</p></div>
+        <div class="reveal"><h3>Yours to take.</h3><p>A local admin console shows everything stored, lets you edit or delete it, and exports a full backup you can restore anywhere. Clear your browser data and it's gone.</p></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ SPECS -->
+    <section class="x-sec" id="specs">
+      <header class="sec-head light reveal"><p class="eyebrow">Tech specs</p><h2>Under the hood.</h2></header>
+      <dl class="x-specs reveal">
+        <div><dt>Runs on</dt><dd>Any modern desktop or mobile browser. Installable as an app.</dd></div>
+        <div><dt>Storage</dt><dd>Browser storage and IndexedDB, on your device only.</dd></div>
+        <div><dt>Chess engine</dt><dd>Stockfish 18 lite, compiled to WebAssembly, analysing in a background thread. GPLv3.</dd></div>
+        <div><dt>Fairness</dt><dd>SHA-256 commitments and HMAC-SHA256 results via the browser's Web Crypto, with unbiased sampling and Fisher–Yates shuffles.</dd></div>
+        <div><dt>Terminal</dt><dd>ksh: pipes, variables, scripts, tab completion, history and <span data-cmd-count>180</span>+ built-in commands.</dd></div>
+        <div><dt>Accessibility</dt><dd>Keyboard shortcuts throughout, visible focus, and reduced motion respected.</dd></div>
+        <div><dt>Footprint</dt><dd>Plain HTML, CSS and JavaScript. No frameworks, no build step needed to run.</dd></div>
+        <div><dt>Themes</dt><dd>Light and dark, five skins, accent colours, wallpapers and per-app settings.</dd></div>
+        <div><dt>Coding lab</dt><dd>Python 3 via Pyodide (WebAssembly) in a sandboxed worker, with a 10-second runaway guard.</dd></div>
+      </dl>
+    </section>
+
+    <section class="final">
+      <div class="final-glow" aria-hidden="true"></div>
+      <h2 class="reveal">Open it. It's already here.</h2>
+      <p class="reveal">No download, no sign-up. Just a tab.</p>
+      <div class="hero-cta reveal"><a class="pill big" href="index.html">Open KSAN OS</a><a class="textlink" href="#terminal">Try the terminal first ›</a></div>
+    </section>
+  </main>
+
+  <footer class="foot"><p>KSAN OS is an independent personal project. This page uses sample data. Chess analysis by Stockfish (GPLv3). Casino chips are play money with no cash value.</p></footer>
+  <div class="dtoast" data-dtoast role="status" aria-live="polite"></div>
+
+  <script src="radar.js"></script>
+  <script src="car-sketch.js"></script>
+  <script src="chess.js"></script>
+  <script src="terminal.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="KSAN: a personal operating system for notes, builds and machines.">
+  <meta name="theme-color" content="#e8e7e2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="ESP32 sweeping radar + Wi-Fi dashboard — ksan">
+  <meta property="og:description" content="KSAN: a personal operating system for notes, builds and machines.">
+  <meta property="og:type" content="website">
+  <title>ESP32 sweeping radar + Wi-Fi dashboard — ksan</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="KSAN">
+  <script>try{var A=sessionStorage.getItem('archive-auth');if(A!=='1'&&!(A==='guest'&&true))location.replace(A==='guest'?'guest.html':'index.html');if(A==='guest')document.documentElement.dataset.guest='1';var K=localStorage.getItem('ksan.skin');if(K)document.documentElement.dataset.skin=K;var d=document.documentElement,t=localStorage.getItem('archive-theme'),s=JSON.parse(localStorage.getItem('ksan.settings')||'{}');if(t)d.dataset.theme=t;if(s.accent&&s.accent!=='orange')d.dataset.accent=s.accent;if(s.motion==='reduce')d.dataset.motion='reduce'}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="skins.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <a class="brand" href="desktop.html" aria-label="KSAN home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">ksan</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="desktop.html">Desktop</a>
+      <a href="journal.html">Journal</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="garage.html">Garage</a>
+      <a href="academics.html">Academics</a>
+      <a href="os.html">OS</a>
+      <a href="klinux.html">KLinux</a>
+      <a href="apps/casino/index.html">1337(c) Lounge</a>
+    </nav>
+    <div class="tray">
+      <span class="tray-status"><span class="dot"></span>nominal</span>
+      <span data-clock></span>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light or dark theme" title="Theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn" type="button" data-signout aria-label="Sign out" title="Sign out">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="desktop no-icons">
+    <article class="win reader">
+      <div class="win-bar">
+        <span class="win-title">~/projects/esp32-radar.txt</span>
+        <span class="win-meta">20% of phases complete</span>
+        <span class="win-ctrl"><button data-min aria-label="Minimize"></button><button data-max aria-label="Maximize"></button><button data-close aria-label="Close"></button></span>
+      </div>
+      <div class="prose">
+        <header class="post-head">
+          <div class="entry-head"><span class="date">PRJ-004</span><span class="pill active">Active</span></div>
+          <h1>ESP32 sweeping radar + Wi-Fi dashboard</h1>
+          <p style="margin:14px 0 0;color:var(--muted)">A servo sweeps a distance sensor across an arc while the ESP32 hosts its own Wi-Fi network and streams every reading to a live radar dashboard in the browser.</p>
+        </header>
+        <ol class="phases"><li class="done">Concept</li><li class="now">Hardware</li><li class="">Firmware</li><li class="">Wi-Fi dashboard</li><li class="">Polish</li></ol>
+
+        <h2>What it is</h2>
+        <p>A small servo sweeps a distance sensor back and forth across an arc. At every step the ESP32 reads the angle and the distance and sends the pair to a dashboard, which plots it the way a radar scope does: a rotating sweep line, with echoes that fade as it moves on.</p>
+        <figure class="diagram radar-fig">
+          <canvas class="radar-canvas" data-radar width="640" height="360" aria-label="Simulated radar sweep"></canvas>
+          <figcaption>FIG. 01: simulated preview of the dashboard. Live data replaces the simulated echoes once the firmware streams real readings.</figcaption>
+        </figure>
+        <h2>Wi-Fi dashboard</h2>
+        <p>The ESP32 runs its own access point, so any phone or laptop that joins it can open the dashboard in a browser. No app and no router needed. Each sweep step arrives as an angle and a distance and is drawn on the scope as it comes in.</p>
+        <h2>Signal path</h2>
+        <table class="spec-table">
+          <tr><th>Controller</th><td>ESP32</td></tr>
+          <tr><th>Sweep</th><td>Hobby servo stepping across the arc</td></tr>
+          <tr><th>Ranging</th><td>Distance sensor on the servo horn (model and wiring to be logged here)</td></tr>
+          <tr><th>Output</th><td>Angle + distance per step, streamed over the ESP32's own Wi-Fi to a web dashboard</td></tr>
+        </table>
+        <h2>Build log</h2>
+        <p class="callout">Hardware phase in progress. Log the sensor, servo pins, sweep step and refresh rate here as they're settled.</p>
+      </div>
+      <nav class="pager" aria-label="More projects">
+        <a href="projects.html"><span>← back</span>All projects</a>
+        <a href="project-majin-cb.html"><span>next →</span>M.A.J.I.N CB</a>
+      </nav>
+    </article>
+  </main>
+
+  <!-- ================= TASKBAR ================= -->
+  <footer class="taskbar">
+    <span class="taskbar-label">ws/03</span>
+    <div class="tasks" data-tasks></div>
+    <span class="taskbar-right" data-uptime>session 00:00:00</span>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="radar.js" defer></script>
+</body>
+</html>

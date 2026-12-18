@@ -1,0 +1,195 @@
+KSAN: how to update your site
+=============================
+
+FILES
+  index.html              sign-in page (the entrance)
+  desktop.html            main desktop after signing in
+  journal.html            journal entries
+  projects.html           project cards
+  project-*.html          one write-up per project
+  post.html               blank template for a new project page (not linked)
+  ksan-config.js          YOUR TOP PRIORITY (shown on both desktops)
+  garage-data.js          your vehicles (garage page + OS Garage app)
+  radar.js                radar scope (radar project page + OS Radar app)
+  terminal.js / term.css  the ksh terminal (KSAN OS opens straight to it)
+  demo.html               public showcase page (Demo button on the sign-in);
+  demo.css / demo.js      runs on sample data, never reads your saved data
+  apps/casino/            1337(c) Gambling Lounge (edit these files directly; no build step)
+  admin.html              local admin console: storage, backups, cache (nothing on a server)
+  guest.html              the lite home a guest lands on
+  majin.html, majin/      MAJIN CB virtual copy + redacted firmware sources
+  journal-data.js         published journal entries (made by Journal → Publish file)
+  skins.css               the five skins (palette button in the top bar)
+  KLINUX-AUDIT.md         KLinux performance audit + the Dojo
+  splash.css              entrance splash before the sign-in
+  garage.html             vehicle collection; your cars are listed at the bottom
+  os.html                 KSAN OS (desktop with apps, widgets and dock)
+  os-data.js              ALL text the OS apps show: profile, projects, milestones,
+                          library notes, aviation reference, gallery, maxims, resume
+  not_found.html          404 page for Neocities
+  404.html                the same 404 page for GitHub Pages (keep both in sync)
+  .nojekyll, README.md    GitHub Pages setup (README has step-by-step instructions)
+  style.css               shared styles; colours at the top (:root)
+  garage.css / garage.js  garage only
+  os.css / os.js          OS only (os.js is generated: see ARCHITECTURE.md)
+  os3.css                 KSAN OS 3 design layer (new apps, Start, quick settings)
+  sw.js, manifest.webmanifest, icon-*.png   installable app + offline cache
+  ARCHITECTURE.md         how KSAN OS 3 is put together
+  car-sketch.js           draws each car (tweak a car's shape in PRESET at the top)
+  chess.html, chess.js    chess (public page + engine); games.js / games.css arcade
+  src/                    readable sources for os.js, terminal.js, chess.js, games.js;
+                          the files in the main folder are minified copies
+  TESTING.md              what was tested for this release
+  script.js               sign-in, theme, clock, window buttons (all pages)
+  favicon.svg, robots.txt
+
+YOUR TOP PRIORITY  (ksan-config.js)
+  Shown on the desktop, the KSAN OS desktop, the lock screen and in the
+  terminal ("priority"). Edit title, detail, category, level (high /
+  medium / low), an optional due date (YYYY-MM-DD) and the "next" list.
+  This is the one file that updates everywhere: anything typed into the
+  site itself only saves in that browser.
+
+SIGNING IN
+  Use the username and password you set (they aren't written down in this
+  repository; only their SHA-256 hashes are, in script.js). Visitors can
+  press Guest for the lite version instead.
+  IMPORTANT: this is a lock on the front door, not a safe. The check runs in
+  the visitor's browser, so anyone technical can still read the pages. For
+  real protection, put the site behind Cloudflare Access (free) or similar.
+  To change the password: hash it with SHA-256 and replace PASS_HASH in
+  script.js (USER_HASH for the username).
+
+GARAGE BUILD PLANS  (garage-data.js)
+  Targets and dream cars can have: about (the write-up; a blank line
+  starts a new paragraph), build (a list of stages with parts and output)
+  and sitsAt (the stage the finished car will sit at). Instructions are
+  at the top of the TARGETS section in the file.
+
+INSTALL AS AN APP  (manifest.webmanifest, sw.js, icon-*.png)
+  KSAN can be installed like a desktop app and works offline.
+  1. GitHub repo > Settings > Pages: tick "Enforce HTTPS" (required).
+  2. Open the site in Chrome or Edge and click the install icon at the
+     right end of the address bar (or menu > Cast, save and share >
+     Install page as app). On iPhone: Share > Add to Home Screen.
+  After you edit a file on GitHub, the app shows the new version on the
+  second open (it loads from its offline copy first, then updates).
+  Data typed into the app stays in the app, separate from the browser.
+
+YOUR DATA IN KSAN OS 3
+  Everything you type into the OS (tasks, reminders, expenses, vehicle
+  services, project boards, files, journal, contacts, habits) is saved in
+  this browser on this device. It is NOT uploaded to GitHub.
+  - Backups: KSAN takes a snapshot every day, before upgrades and before
+    imports/restores (last 12 kept). Settings → Privacy & data lets you
+    back up now, restore a snapshot, export everything (optionally with
+    imported files) and import that file on another device or browser.
+  - Moving to a new computer: Export with files → copy the .json → open
+    KSAN there → Settings → Privacy & data → Import a backup.
+  - Clearing your browser's site data deletes all of this, so export first.
+
+DEMO PAGE  (demo.html)
+  Open to anyone, no sign-in. All text is in demo.html; the sample data
+  for the live terminal is near the bottom of demo.js (projects, garage,
+  tasks, eBank). Nothing typed there is saved.
+
+JOURNAL
+  Copy the block between "NEW ENTRY TEMPLATE" and "to here" in journal.html,
+  paste it above the newest entry, change id/date/title/text, and add a
+  matching link in the sidebar index. Delete the two sample entries.
+
+PROJECTS
+  Project text appears in two places:
+    1. the static pages: projects.html + project-*.html
+    2. the OS Projects Hub: the projects list in os-data.js
+  Progress = phases marked done. Mark phases "done", "now" or "" (not started).
+
+GARAGE  (garage-data.js)
+  One { ... } block per vehicle. Tabs are built automatically:
+    Operational      category "owned" + status "operational"
+    Non-operational  category "owned" + status "down"  (shows "location")
+    Targets          category "target"  (always drawn locked, never owned)
+    Dream            category "dream"
+  Fill in "location" for each car that's down. When you buy a target,
+  change it to category "owned" and give it a status.
+    interior  shows as a chip on targets (e.g. "Cream / white interior")
+    photo     "images/file.jpg" replaces the drawing with your own photo
+    price / saved  CAD; savings logged on the page stay in that browser
+
+KSAN OS
+  Text: edit os-data.js (keep the quotes and commas).
+    ~X~ draws an overbar (Boolean NOT), e.g. S · ~N~
+    profile.email  set it to turn on the Contact app
+    media[].src    set to "images/file.jpg" to show a real photo
+  Everything a visitor creates (tasks, notes, events, countdowns, settings,
+  achievements) is saved in their own browser only. Settings > Data can
+  export or reset it.
+  Weather uses Open-Meteo (free, no key). A visitor picks a city or uses
+  their own location; nothing is set by default.
+  Press ? inside KSAN OS for every shortcut. The main ones:
+    Ctrl K or /       command palette
+    F3 or Ctrl Up     overview of all windows
+    Alt `             switch windows (hold Alt)
+    Ctrl Alt <- ->    switch workspace (Ctrl Alt 1-4 to jump)
+    Ctrl Alt L        lock screen
+    Drag to an edge   snap a window left / right / full screen
+  Radar app: shows a simulation. To plot real data, have the ESP32 serve a
+  WebSocket that sends "angle,distance" per step, and type its address
+  (ws://...) into the app. Browsers block ws:// from an https page, so
+  for live mode open KSAN locally or over http.
+
+TERMINAL (ksh)
+  KSAN OS opens to the terminal. Type `help` for every command (136),
+  `tour` for a walkthrough and `man <command>` for details.
+  It works like a real shell: Tab completes, Up/Down for history,
+  Ctrl+R searches history, Ctrl+C stops a running command, Ctrl+L clears,
+  `cmd | grep x` pipes, `cmd > file` / `>> file` saves output, `a && b`
+  chains, `export NAME=x` sets $NAME, `alias ll='ls -l'` makes shortcuts,
+  `source file` runs a script, `edit file` opens the built-in editor.
+  Files: ~/projects, ~/garage and ~/library are read-only views of your
+  site data; ~/notes is your Quick Notes; anything else you create in ~
+  is saved in this browser.
+
+eBANK (terminal only)
+  Type `ebank` in the terminal to open it. It never appears in the dock,
+  launcher or search. Add accounts and cards (last 4 digits only, never
+  full numbers), balances and credit limits, a monthly budget, spending,
+  and expected income (one-time, weekly, every 2 weeks, 15th & month-end,
+  monthly) shown on a calendar. `ebank summary`, `ebank next` and
+  `ebank accounts` print it in the terminal; `agenda` includes paydays.
+  IMPORTANT: eBank data is stored only in the browser you typed it into.
+  It is not encrypted and not hidden from anyone using that browser, and
+  it never reaches GitHub. Clearing site data erases it.
+
+ACCENT COLOUR
+  Visitors can change it in OS > Settings. The default lives in style.css
+  (:root --accent). Extra accents are defined under "KSAN additions".
+
+NOTES
+  All links are relative: open index.html straight from your computer to
+  preview changes before uploading.
+
+
+Stylesheets (v3.3)
+------------------
+Edit the readable CSS in src/css/, then run src/build_js.sh. It writes
+minified copies to the site root (npm i csso to minify; without it the
+files are copied as-is). Editing the root .css files directly works, but
+the next build will overwrite those edits.
+
+
+V4 QUICK GUIDE
+  Journal       Write, edit and delete entries on the Journal page. They stay in
+                this browser until you press "Publish file", which downloads
+                journal-data.js. Upload that file to the repository to publish.
+  Garage photos Photos added on the Garage page stay on that device only. To make
+                one public, upload it to a photos/ folder and list it in that
+                car's  photos: ["photos/name.jpg"]  in garage-data.js.
+  Resume        Edit in Academics → Resume (saved in this browser), print or
+                save as PDF from there. The published version is resumeSeed()
+                in src/academics.js.
+  Guest access  The Guest button gives a lite session. To change which pages a
+                guest may open, edit GUEST_OK in src/extra_pages.py (and the
+                matching GUEST_OK pattern in script.js), then rebuild.
+  Backups       admin.html → Backup. Export before clearing a browser.
+  After upload  If a page looks stale: admin.html → System → Refresh offline cache.
