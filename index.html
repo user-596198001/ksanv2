@@ -15,13 +15,12 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="KSAN">
-  <script>try{var K=localStorage.getItem('ksan.skin');if(K)document.documentElement.dataset.skin=K;var d=document.documentElement,t=localStorage.getItem('archive-theme'),s=JSON.parse(localStorage.getItem('ksan.settings')||'{}');if(t)d.dataset.theme=t;if(s.accent&&s.accent!=='orange')d.dataset.accent=s.accent;if(s.motion==='reduce')d.dataset.motion='reduce'}catch(e){}</script>
+  <script>try{var d=document.documentElement,t=localStorage.getItem('archive-theme'),s=JSON.parse(localStorage.getItem('ksan.settings')||'{}');if(t)d.dataset.theme=t;if(s.accent&&s.accent!=='orange')d.dataset.accent=s.accent;if(s.motion==='reduce')d.dataset.motion='reduce'}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="skins.css">
-  <link rel="stylesheet" href="splash.css">
+  <link rel="stylesheet" href="entrance.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,44 +38,38 @@
   </header>
 
   
-  <div class="splash" data-splash role="dialog" aria-modal="true" aria-label="KSAN">
-    <div class="sp-sweep" aria-hidden="true"></div>
-    <div class="sp-rings" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="sp-cross" data-cross aria-hidden="true"><i class="h"></i><i class="v"></i><span data-cross-read>X 0000 · Y 0000</span></div>
-    <div class="sp-c tl" aria-hidden="true"><b>KSAN</b><span>sys / entrance</span></div>
-    <div class="sp-c tr" aria-hidden="true"><b data-sp-utc>--:--:--Z</b><span data-sp-date></span></div>
-    <div class="sp-c bl" aria-hidden="true"><ol class="sp-log" data-sp-log></ol></div>
-    <div class="sp-c br" aria-hidden="true"><b>build 2026.12</b><span>ws/00</span></div>
-    <aside class="sp-side l" aria-hidden="true"><b class="sp-h">Modules</b><ul class="sp-mods" data-sp-mods></ul></aside>
-    <aside class="sp-side r" aria-hidden="true"><b class="sp-h">Telemetry</b>
-      <svg class="sp-hsi" viewBox="0 0 120 120" data-sp-hsi><circle cx="60" cy="60" r="54"/><g data-sp-rose></g><path class="sp-ac" d="M60 40v34M48 56h24M54 72h12"/></svg>
-      <dl class="sp-tel" data-sp-tel></dl></aside>
-    <div class="sp-ticker" aria-hidden="true"><div data-sp-tick></div></div>
-    <div class="sp-core">
-      <svg class="sp-mark" viewBox="0 0 64 64" aria-hidden="true"><rect class="sp-sq" x="6" y="6" width="52" height="52" rx="15"/><circle class="sp-dot" cx="44.5" cy="44.5" r="7.5"/></svg>
-      <h1 class="sp-word" data-word aria-label="KSAN"><span>K</span><span>S</span><span>A</span><span>N</span></h1>
-      <p class="sp-tag" data-sp-tag>KSAN OS · personal operating system</p>
-      <p class="sp-ver"><span>v4.0</span><span>build 2026.12</span><span>42 apps</span><span>offline-ready</span></p>
-      <div class="sp-bar" aria-hidden="true"><i data-sp-bar></i></div>
-      <button class="sp-enter" type="button" data-enter>Press <kbd>Enter</kbd> or click to continue</button>
+  <canvas class="ent-runway" data-runway aria-hidden="true"></canvas>
+  <div class="ent-vignette" aria-hidden="true"></div>
+  <div class="ent-splash" data-ent-splash role="dialog" aria-modal="true" aria-label="KSAN">
+    <div class="ent-hud tl" aria-hidden="true"><b>KSAN</b><span>ws/00 · entrance</span></div>
+    <div class="ent-hud tr" aria-hidden="true"><b data-ent-utc>--:--:--Z</b><span data-ent-date></span></div>
+    <div class="ent-hud bl" aria-hidden="true"><span data-ent-status>systems · nominal</span></div>
+    <div class="ent-hud br" aria-hidden="true"><span>v5 · 2026.12</span></div>
+    <div class="ent-center">
+      <h1 class="ent-word" aria-label="KSAN"><span>K</span><span>S</span><span>A</span><span>N</span></h1>
+      <p class="ent-tag">personal operating system</p>
+      <div class="ent-bar" aria-hidden="true"><i data-ent-bar></i></div>
+      <button class="ent-go" type="button" data-ent-go>Press <kbd>Enter</kbd> to continue</button>
     </div>
   </div>
 
-  <main id="main" class="dialog-wrap signin-wrap">
-    <section class="win signin" aria-label="Sign in">
-      <div class="win-body">
-        <div class="signin-head"><span class="brand-mark" aria-hidden="true"></span></div>
-        <form data-signin autocomplete="off" novalidate>
-          <input class="input" name="username" type="text" placeholder="username" aria-label="Username" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" required>
-          <input class="input" name="password" type="password" placeholder="password" aria-label="Password" autocomplete="off" maxlength="128" required>
-          <div class="signin-row">
-            <a class="btn demo-btn" href="demo.html" aria-label="View the KSAN OS demo">Demo <span aria-hidden="true">↗</span></a>
-            <button class="btn guest-btn" type="button" data-guest-in aria-label="Continue as guest: games and projects only">Guest</button>
-            <button class="btn primary" type="submit" aria-label="Sign in">→</button>
-          </div>
-          <p class="signin-msg" data-msg aria-live="polite"></p>
-        </form>
-      </div>
+  <main id="main" class="ent">
+    <section class="ent-card" aria-label="Sign in">
+      <span class="ent-mark" aria-hidden="true"></span>
+      <h2>Welcome back.</h2>
+      <p class="ent-copy">A private archive of builds, notes and machines.</p>
+      <form data-signin autocomplete="off" novalidate>
+        <input class="input" name="username" type="text" placeholder="Username" aria-label="Username" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" required>
+        <input class="input" name="password" type="password" placeholder="Password" aria-label="Password" autocomplete="off" maxlength="128" required>
+        <button class="btn primary ent-in" type="submit">Sign in</button>
+        <p class="signin-msg" data-msg aria-live="polite"></p>
+      </form>
+      <div class="ent-alt"><button class="ent-link" type="button" data-guest-in>Look around as a guest</button><span aria-hidden="true">·</span><a class="ent-link" href="demo.html">Demo ↗</a></div>
+    </section>
+    <section class="ent-term" aria-label="Terminal" data-ent-term>
+      <div class="ent-tbar"><i></i><i></i><i></i><span>tty1</span></div>
+      <div class="ent-tout" data-ent-out></div>
+      <form class="ent-tin" data-ent-in><label data-ent-ps>ksan:~$</label><input name="c" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" aria-label="Terminal input"></form>
     </section>
   </main>
 
@@ -89,5 +82,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="entrance.js" defer></script>
 </body>
 </html>

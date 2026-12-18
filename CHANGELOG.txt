@@ -1,6 +1,31 @@
 KSAN — changelog
 ================
 
+v5.0 (Dec 18, 2026) — redesigned
+- New entrance: an approach-lights runway splash, then a short sign-in card
+  and a bare terminal beside it. The terminal gives no hints.
+- New navigation: Home plus four menus (Work, Life, Play, Systems) and a
+  "Go to…" palette on every page (Ctrl K or /). On phones the Go to… button
+  is the menu.
+- New Home: big clock and greeting, top priority, every destination grouped,
+  academics and garage snapshots, recent activity.
+- Academics redesigned: Flight plan (GPA, runway progress to 63 credits,
+  term lanes coloured by grade) and a Planner (target GPA, what-if marks).
+  ELCM 250 recorded at 86.
+- KLinux hacker edition: phosphor-green dark look, two dojos. The Avionics
+  Dojo has 35 challenges: electrical, digital logic in overbar notation,
+  ARINC 429, data buses, air data, radio, wiring & harness, AME-E regs. The
+  Cyber Dojo adds avionics tracks: ARINC 429 forensics with a bus capture
+  and an a429 analyzer, onboard networks, DO-326A and the security domains.
+  ksh sort now supports -t and -k.
+- Shopping list (shop.html): priorities, prices, links, totals, export/import.
+- Gaming hub (gaming.html, work in progress): a grey, medium-haired cat who
+  answers to commands.
+- KSAN TV opens on a featured channel: Raw Stride Minitage #1 and #2,
+  autoplaying muted (tap for sound).
+- "1337© Lounge" wordmark: bold 1337, bold © superscript.
+- Removed: the five skins (back to light and dark only) and the old splash.
+
 v4.0 (Dec 17, 2026) — smoother, deeper, and open to guests
 - Speed: windows in KSAN OS and KLinux now move on the graphics chip
   (transform, one update per frame) instead of re-laying out the page on

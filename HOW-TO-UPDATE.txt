@@ -19,7 +19,7 @@ FILES
   guest.html              the lite home a guest lands on
   majin.html, majin/      MAJIN CB virtual copy + redacted firmware sources
   journal-data.js         published journal entries (made by Journal → Publish file)
-  skins.css               the five skins (palette button in the top bar)
+  shop.html, gaming.html  shopping list; gaming hub (work in progress)
   KLINUX-AUDIT.md         KLinux performance audit + the Dojo
   splash.css              entrance splash before the sign-in
   garage.html             vehicle collection; your cars are listed at the bottom

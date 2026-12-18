@@ -100,7 +100,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     ['$ ', 'neofetch'], ['', '<em>operator@tty1</em>\nos     KSAN OS 3.4 · 42 apps\nshell  ksh · 180+ commands\nwm     4 workspaces\n'],
     ['$ ', 'metar CYYC'], ['', 'wind 270° 15G25 kt · vis 15 SM\ntemp −5 °C · QNH 1013 hPa  <b>VFR</b>\n'],
     ['$ ', 'garage status'], ['', '<b>●</b> daily driver   operational\n<em>▲</em> project car    alternator\n'],
-    ['$ ', 'open casino'], ['', '<b>opening the 1337(c) Lounge</b>\n']
+    ['$ ', 'open casino'], ['', '<b>opening the 1337© Lounge</b>\n']
   ];
   function runMini() {
     if (!mterm) return;
@@ -371,7 +371,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   /* every app in KSAN OS, by category */
   var APPS = [['Dashboard', 'Productivity'], ['Planner', 'Productivity'], ['Tasks & Reminders', 'Productivity'], ['Projects', 'Productivity'], ['Journal', 'Productivity'], ['Quick Notes', 'Productivity'], ['Habit Tracker', 'Productivity'], ['Goals & Achievements', 'Productivity'], ['Focus', 'Productivity'], ['Finance', 'Productivity'], ['Contacts', 'Productivity'], ['Assistant', 'Productivity'],
     ['Academics', 'School'], ['Aviation Study Centre', 'Specialised'], ['Knowledge Library', 'Specialised'], ['Bench', 'Specialised'], ['Radar', 'Specialised'], ['Garage', 'Specialised'], ['Analytics', 'Specialised'],
-    ['Chess', 'Games'], ['Arcade', 'Games'], ['1337(c) Gambling Lounge', 'Games'],
+    ['Chess', 'Games'], ['Arcade', 'Games'], ['1337© Lounge', 'Games'],
     ['KSAN TV', 'Media'], ['Photos', 'Media'], ['Media Gallery', 'Media'], ['Music', 'Media'], ['Sketch', 'Media'],
     ['Terminal', 'System'], ['Files', 'System'], ['KLinux', 'System'], ['Settings', 'System'], ['System Monitor', 'System'], ['Activity Centre', 'System'],
     ['Text Editor', 'Utilities'], ['Document Viewer', 'Utilities'], ['Archive Manager', 'Utilities'], ['Calculator', 'Utilities'], ['Clock', 'Utilities'],

@@ -1,7 +1,7 @@
 /* KSAN offline cache (service worker). Lets KSAN install as an app and
    run without internet. The version below changes on every rebuild, so
    visitors pick up new files on their next visit. */
-var VERSION = 'ksan-0820fde744';
+var VERSION = 'ksan-cb7f9b4de0';
 var FILES = [
 "./",
 "404.html",
@@ -23,9 +23,14 @@ var FILES = [
 "demo.js",
 "desktop.html",
 "desktop.js",
+"entrance.css",
+"entrance.js",
 "favicon.svg",
 "games.css",
 "games.js",
+"gaming.css",
+"gaming.html",
+"gaming.js",
 "garage-data.js",
 "garage.css",
 "garage.html",
@@ -33,6 +38,7 @@ var FILES = [
 "guest.css",
 "guest.html",
 "guest.js",
+"home.css",
 "icon-192.png",
 "icon-512.png",
 "icon-maskable-512.png",
@@ -40,6 +46,7 @@ var FILES = [
 "journal-data.js",
 "journal.html",
 "journal.js",
+"klinux-avdojo.js",
 "klinux-dojo.js",
 "klinux.css",
 "klinux.html",
@@ -61,8 +68,9 @@ var FILES = [
 "radar.js",
 "range-counter.js",
 "script.js",
-"skins.css",
-"splash.css",
+"shop.css",
+"shop.html",
+"shop.js",
 "style.css",
 "term.css",
 "terminal.js",

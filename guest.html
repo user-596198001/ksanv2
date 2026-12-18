@@ -15,12 +15,11 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="KSAN">
-  <script>try{var A=sessionStorage.getItem('archive-auth');if(A!=='1'&&!(A==='guest'&&true))location.replace(A==='guest'?'guest.html':'index.html');if(A==='guest')document.documentElement.dataset.guest='1';var K=localStorage.getItem('ksan.skin');if(K)document.documentElement.dataset.skin=K;var d=document.documentElement,t=localStorage.getItem('archive-theme'),s=JSON.parse(localStorage.getItem('ksan.settings')||'{}');if(t)d.dataset.theme=t;if(s.accent&&s.accent!=='orange')d.dataset.accent=s.accent;if(s.motion==='reduce')d.dataset.motion='reduce'}catch(e){}</script>
+  <script>try{var A=sessionStorage.getItem('archive-auth');if(A!=='1'&&!(A==='guest'&&true))location.replace(A==='guest'?'guest.html':'index.html');if(A==='guest')document.documentElement.dataset.guest='1';var d=document.documentElement,t=localStorage.getItem('archive-theme'),s=JSON.parse(localStorage.getItem('ksan.settings')||'{}');if(t)d.dataset.theme=t;if(s.accent&&s.accent!=='orange')d.dataset.accent=s.accent;if(s.motion==='reduce')d.dataset.motion='reduce'}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="skins.css">
   <link rel="stylesheet" href="guest.css">
 </head>
 <body>
@@ -30,18 +29,18 @@
   <header class="topbar">
     <a class="brand" href="desktop.html" aria-label="KSAN home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">ksan</span></a>
     <nav class="nav" aria-label="Main">
-      <a href="desktop.html">Desktop</a>
-      <a href="journal.html">Journal</a>
-      <a href="projects.html">Projects</a>
-      <a href="garage.html">Garage</a>
-      <a href="academics.html">Academics</a>
-      <a href="os.html">OS</a>
-      <a href="klinux.html">KLinux</a>
-      <a href="apps/casino/index.html">1337(c) Lounge</a>
+      <a class="nav-a" href="desktop.html">Home</a>
+      <div class="nav-g"><button type="button" class="nav-a" aria-expanded="false" aria-haspopup="true">Work<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button><div class="nav-m" role="menu"><a href="projects.html"><b>Projects</b><small>Builds, phase by phase</small></a><a href="majin.html"><b>MAJIN CB</b><small>1st place · run the virtual copy</small></a><a href="academics.html"><b>Academics</b><small>Grades, program map, resume</small></a></div></div>
+      <div class="nav-g"><button type="button" class="nav-a" aria-expanded="false" aria-haspopup="true">Life<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button><div class="nav-m" role="menu"><a href="journal.html"><b>Journal</b><small>Notes and logs</small></a><a href="garage.html"><b>Garage</b><small>Cars, builds, savings</small></a><a href="shop.html"><b>Shopping list</b><small>Things to buy, by priority</small></a></div></div>
+      <div class="nav-g"><button type="button" class="nav-a" aria-expanded="false" aria-haspopup="true">Play<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button><div class="nav-m" role="menu"><a href="gaming.html"><b>Gaming</b><small>The hub (work in progress)</small></a><a href="apps/casino/index.html"><b><span class="wm"><b>1337</b><sup><b>©</b></sup>&thinsp;Lounge</span></b><small>Tables, Tongits, Mahjong, Byte</small></a><a href="chess.html"><b>Chess</b><small>Engine, coach, review</small></a><a href="tv.html"><b>KSAN TV</b><small>Featured channel</small></a></div></div>
+      <div class="nav-g"><button type="button" class="nav-a" aria-expanded="false" aria-haspopup="true">Systems<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button><div class="nav-m" role="menu"><a href="os.html"><b>KSAN OS</b><small>The desktop OS</small></a><a href="klinux.html"><b>KLinux</b><small>Hacker distro · two dojos</small></a><a href="admin.html"><b>Admin</b><small>Local data console</small></a></div></div>
     </nav>
     <div class="tray">
       <span class="tray-status"><span class="dot" style="background:#8fd14a"></span>guest · lite</span>
       <span data-clock></span>
+      <button class="search-btn" type="button" data-goto aria-label="Go to… (Ctrl K)" title="Go to (Ctrl K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Go to…</span><kbd>Ctrl K</kbd>
+      </button>
       <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light or dark theme" title="Theme">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
       </button>
@@ -69,7 +68,7 @@
       <div class="gx-tiles">
         <a class="gx-tile big t-chess" href="chess.html"><span class="gx-art" aria-hidden="true"></span><b>Chess</b><small>Engine bar, coach, review, themes</small></a>
         <button type="button" class="gx-tile big t-arcade" data-arcade><span class="gx-art" aria-hidden="true"></span><b>Arcade</b><small>Stack · 2048 · Mines · Snake · Final Approach</small></button>
-        <a class="gx-tile big t-lounge" href="apps/casino/index.html"><span class="gx-art" aria-hidden="true"></span><b>1337<sup>(c)</sup> Lounge</b><small>Tables, Tongits, Mahjong, Dominoes, Byte · play chips</small></a>
+        <a class="gx-tile big t-lounge" href="apps/casino/index.html"><span class="gx-art" aria-hidden="true"></span><b><span class="wm"><b>1337</b><sup><b>©</b></sup>&thinsp;Lounge</span></b><small>Tables, Tongits, Mahjong, Dominoes, Byte · play chips</small></a>
       </div>
     </section>
     <section class="gx-panel" role="tabpanel" aria-label="Projects" aria-hidden="true">

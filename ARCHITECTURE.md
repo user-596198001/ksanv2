@@ -130,7 +130,6 @@ The casino files are plain (not minified) and are served as-is; `src/make_sw.py`
 ## v4.0 additions
 | File | Role |
 |---|---|
-| skins.css | Five skins on `html[data-skin]`; picker in script.js; key `ksan.skin`. Backgrounds sit on a fixed `html::before` layer, so only transforms animate |
 | guest.html / guest.js / guest.css | Lite home for `sessionStorage['archive-auth'] === 'guest'`. Every gated page's head script lets a guest stay only on guest, projects, project-majin-cb, project-esp32-radar and majin (built by `src/extra_pages.py`) |
 | admin.html / admin.js / admin.css | Local console: storage browser and editor, backup export/import (`kind: "ksan-backup"`), publish guide, service-worker cache reset |
 | majin.html / majin.js / majin.css / majin/ | MAJIN CB virtual copy (U1 hub logic port, U2 canvas UI, dashboard iframe with a `/status` shim) and redacted firmware |
@@ -142,3 +141,13 @@ The casino files are plain (not minified) and are served as-is; `src/make_sw.py`
 | src/klbench.py | KLinux before/after benchmark (Playwright + DevTools counters) |
 
 Sign-in states (all client-side, a door rather than a lock): `'1'` = admin, `'guest'` = lite.
+
+## v5.0 additions
+| File | Role |
+|---|---|
+| entrance.js / entrance.css | Runway splash, sign-in card, hidden-command terminal (uses `window.KSANAuth` from script.js) |
+| home.css | Home hub layout; nav menus and the Go to… palette live in style.css + script.js (`[data-goto]`) |
+| shop.html / shop.js / shop.css | Shopping list, key `ksan.shop` |
+| gaming.html / gaming.js / gaming.css | Gaming hub WIP and the cat, key `ksan.cat` |
+| klinux-dojo.js | Dojo engine (`KLDojoMake`) + Cyber Dojo (`ksan.lx.dojo`) |
+| klinux-avdojo.js | Avionics Dojo (`ksan.lx.avdojo`), files in `~/avdojo` |

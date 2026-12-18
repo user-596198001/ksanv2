@@ -15,39 +15,15 @@
     });
   });
 
-  /* ---- skins: five looks that nod to classic desktop and console software (see skins.css) ---- */
-  var SKINS = [['', 'Default', 'KSAN light / dark', 'def'], ['meadow', 'Meadow', 'Blue sky, green hill, 2001', 'meadow'], ['blade', 'Blade', 'Console dashboard blades', 'blade'], ['gel', 'Gel', 'Glossy pinstripe desktop', 'gel'], ['chisel', 'Chisel', 'Grey bevels, teal desktop', 'chisel'], ['ribbon', 'Ribbon', 'Handheld cross-menu wave', 'ribbon']];
-  function setSkin(k) {
-    if (k) root.dataset.skin = k; else delete root.dataset.skin;
-    try { if (k) localStorage.setItem('ksan.skin', k); else localStorage.removeItem('ksan.skin'); } catch (e) {}
-  }
-  document.querySelectorAll('[data-theme-toggle]').forEach(function (tb) {
-    var b = document.createElement('button');
-    b.className = 'icon-btn'; b.type = 'button'; b.title = 'Skin'; b.setAttribute('aria-label', 'Choose a skin'); b.setAttribute('aria-haspopup', 'menu');
-    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.1-1.6-1.1-2.7 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-3.9-4-7-9-7z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10" cy="7" r="1.2" fill="currentColor"/><circle cx="14.5" cy="7" r="1.2" fill="currentColor"/></svg>';
-    tb.parentNode.insertBefore(b, tb);
-    var menu = null;
-    function close() { if (menu) { menu.remove(); menu = null; b.setAttribute('aria-expanded', 'false'); } }
-    b.addEventListener('click', function (e) {
-      e.stopPropagation(); if (menu) return close();
-      var cur = root.dataset.skin || '';
-      menu = document.createElement('div'); menu.className = 'skin-menu'; menu.setAttribute('role', 'menu');
-      menu.innerHTML = '<h3>Skin</h3>' + SKINS.map(function (k) { return '<button type="button" role="menuitemradio" aria-checked="' + (k[0] === cur) + '" data-sk="' + k[0] + '"><i class="sw-' + k[3] + '"></i><b>' + k[1] + '</b><small>' + k[2] + '</small></button>'; }).join('');
-      document.body.appendChild(menu); b.setAttribute('aria-expanded', 'true');
-      menu.addEventListener('click', function (ev) { var x = ev.target.closest('[data-sk]'); if (!x) return; setSkin(x.dataset.sk); close(); });
-      var first = menu.querySelector('[aria-checked="true"]') || menu.querySelector('button'); first.focus();
-    });
-    document.addEventListener('click', function (e) { if (menu && !menu.contains(e.target)) close(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-  });
-
-  /* ---- guest (lite) session: only games, projects and the MAJIN CB showcase ---- */
-  var GUEST_OK = /(^|\/)(guest|projects|project-majin-cb|project-esp32-radar|majin|chess)\.html$|apps\/casino\//;
-  if ((function () { try { return sessionStorage.getItem('archive-auth') === 'guest'; } catch (e) { return false; } })()) {
+  /* ---- guest (lite) session: games, projects and the MAJIN CB showcase ---- */
+  var GUEST_OK = /(^|\/)(guest|projects|project-majin-cb|project-esp32-radar|majin|chess|gaming)\.html$|apps\/casino\//;
+  var IS_GUEST = (function () { try { return sessionStorage.getItem('archive-auth') === 'guest'; } catch (e) { return false; } })();
+  if (IS_GUEST) {
     root.dataset.guest = '1';
     document.querySelectorAll('.nav a').forEach(function (a) { if (!GUEST_OK.test(a.getAttribute('href') || '')) a.remove(); });
+    document.querySelectorAll('.nav-g').forEach(function (g) { if (!g.querySelector('.nav-m a')) g.remove(); });
     var nav = document.querySelector('.nav');
-    if (nav) { var g = document.createElement('a'); g.href = 'guest.html'; g.textContent = 'Guest home'; if (/guest\.html$/.test(location.pathname)) g.setAttribute('aria-current', 'page'); nav.insertBefore(g, nav.firstChild); var c = document.createElement('a'); c.href = 'chess.html'; c.textContent = 'Chess'; nav.appendChild(c); }
+    if (nav) { var g = document.createElement('a'); g.className = 'nav-a'; g.href = 'guest.html'; g.textContent = 'Guest home'; if (/guest\.html$/.test(location.pathname)) g.setAttribute('aria-current', 'page'); nav.insertBefore(g, nav.firstChild); }
     document.querySelectorAll('.brand').forEach(function (a) { a.href = 'guest.html'; });
     document.querySelectorAll('[data-signout]').forEach(function (b) { b.title = 'Leave guest mode'; b.setAttribute('aria-label', 'Leave guest mode'); });
     document.querySelectorAll('a[href]').forEach(function (a) { var h = a.getAttribute('href'); if (/^[\w-]+\.html/.test(h) && !GUEST_OK.test(h.split(/[?#]/)[0]) && !/^index\.html/.test(h) && !a.closest('.nav')) { a.classList.add('guest-off'); a.title = 'Sign in for the full archive'; a.addEventListener('click', function (e) { e.preventDefault(); }); } });
@@ -102,9 +78,16 @@
     return Promise.resolve(sha256js(text));
   }
 
+  /* used by the entrance terminal (entrance.js): same check, same session flag */
+  window.KSANAuth = {
+    check: function (u, p) { return Promise.all([sha256(String(u).trim().toLowerCase().slice(0, 64)), sha256(String(p).slice(0, 128))]).then(function (h) { return h[0] === USER_HASH && h[1] === PASS_HASH; }); },
+    enter: function () { try { sessionStorage.setItem('archive-auth', '1'); } catch (e) {} location.href = 'desktop.html'; },
+    guest: function () { try { sessionStorage.setItem('archive-auth', 'guest'); } catch (e) {} location.href = 'guest.html'; }
+  };
+
   var form = document.querySelector('[data-signin]');
   if (form) {
-    var box = form.closest('.signin');
+    var box = form.closest('.signin, .ent-card');
     var msg = form.querySelector('[data-msg]');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -143,88 +126,6 @@
       location.href = 'index.html';
     });
   });
-
-  /* ---- entrance splash (index.html) ---- */
-  var splash = document.querySelector('[data-splash]');
-  if (splash) {
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || root.dataset.motion === 'reduce';
-    var body = document.body, entered = false;
-    body.classList.add('splashing');
-    var utc = splash.querySelector('[data-sp-utc]'), dt = splash.querySelector('[data-sp-date]');
-    function spClock() {
-      var d = new Date();
-      utc.textContent = [d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds()].map(function (n) { return String(n).padStart(2, '0'); }).join(':') + 'Z';
-      dt.textContent = d.toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: '2-digit' }).toLowerCase();
-    }
-    spClock(); var spTimer = setInterval(spClock, 1000);
-
-    /* boot log + progress bar */
-    var log = splash.querySelector('[data-sp-log]'), bar = splash.querySelector('[data-sp-bar]');
-    var steps = [['power', 'ok'], ['avionics bus', 'ok'], ['display', 'ok'], ['archive', 'ok'], ['auth', 'standby']];
-    steps.forEach(function (st, i) {
-      setTimeout(function () {
-        if (entered) return;
-        var li = document.createElement('li');
-        li.innerHTML = st[0] + ' ' + '.'.repeat(Math.max(2, 14 - st[0].length)) + ' <b' + (st[1] === 'ok' ? '' : ' class="wait"') + '>' + st[1].toUpperCase() + '</b>';
-        log.appendChild(li);
-        bar.style.width = Math.round((i + 1) / steps.length * 100) + '%';
-        if (i === steps.length - 1) splash.classList.add('ready');
-      }, still ? 0 : 450 + i * 260);
-    });
-
-    /* pointer crosshair with a coordinate readout */
-    var cross = splash.querySelector('[data-cross]'), read = splash.querySelector('[data-cross-read]');
-    splash.addEventListener('pointermove', function (e) {
-      cross.classList.add('on');
-      cross.style.setProperty('--x', e.clientX + 'px'); cross.style.setProperty('--y', e.clientY + 'px');
-      read.textContent = 'X ' + String(Math.round(e.clientX)).padStart(4, '0') + ' · Y ' + String(Math.round(e.clientY)).padStart(4, '0');
-    });
-
-    /* letters settle out of a short scramble */
-    var GLYPH = 'ABCDEFGHJKLMNPRSTUVWXYZ0123456789#/+';
-    if (!still) splash.querySelectorAll('[data-word] span').forEach(function (sp, i) {
-      var final = sp.textContent, n = 0, t = setInterval(function () {
-        if (++n > 9 + i * 3) { sp.textContent = final; clearInterval(t); return; }
-        sp.textContent = GLYPH[Math.floor(Math.random() * GLYPH.length)];
-      }, 45);
-    });
-
-    function enter() {
-      if (entered) return;
-      entered = true; clearInterval(spTimer);
-      body.classList.remove('splashing'); body.classList.add('entered');
-      var done = function () { splash.remove(); var u = document.querySelector('[data-signin] [name=username]'); if (u) u.focus(); };
-      if (still) done(); else { splash.classList.add('leaving'); setTimeout(done, 700); }
-    }
-    splash.addEventListener('click', enter);
-    document.addEventListener('keydown', function onKey(e) {
-      if (entered) { document.removeEventListener('keydown', onKey); return; }
-      if (e.key === 'Tab') return;
-      e.preventDefault(); enter();
-    });
-    splash.querySelector('[data-enter]').focus({ preventScroll: true });
-
-    /* v3.3+ detail: module list, live telemetry, heading rose, ticker */
-    var MODS = [['Desktop', 'home'], ['Journal', 'notes'], ['Projects', '3 builds'], ['Garage', 'showroom'], ['Academics', 'GPA · counters'], ['KSAN OS', '42 apps'], ['KLinux', 'GNOME-style'], ['Chess', 'Stockfish 18'], ['KSAN TV', 'video'], ['1337 Lounge', '9 games']];
-    var mods = splash.querySelector('[data-sp-mods]');
-    if (mods) MODS.forEach(function (m, i) { setTimeout(function () { if (entered) return; var li = document.createElement('li'); li.innerHTML = '<span>' + m[0] + '</span><i><em></em></i><small>' + m[1] + '</small>'; mods.appendChild(li); requestAnimationFrame(function () { li.classList.add('on'); }); }, still ? 0 : 300 + i * 140); });
-    var rose = splash.querySelector('[data-sp-rose]'), hdg = 0, tgt = 0;
-    if (rose) { var r = ''; for (var k = 0; k < 72; k++) { var a = k * 5, big = a % 30 === 0, rad = (a - 90) * Math.PI / 180, r1 = big ? 44 : 48; r += '<line x1="' + (60 + r1 * Math.cos(rad)).toFixed(1) + '" y1="' + (60 + r1 * Math.sin(rad)).toFixed(1) + '" x2="' + (60 + 52 * Math.cos(rad)).toFixed(1) + '" y2="' + (60 + 52 * Math.sin(rad)).toFixed(1) + '"' + (big ? ' class="b"' : '') + '/>'; if (a % 90 === 0) r += '<text x="' + (60 + 34 * Math.cos(rad)).toFixed(1) + '" y="' + (60 + 34 * Math.sin(rad) + 3.5).toFixed(1) + '">' + 'NESW'[a / 90] + '</text>'; } rose.innerHTML = r; }
-    splash.addEventListener('pointermove', function (e) { tgt = (Math.atan2(e.clientX - innerWidth / 2, innerHeight * .46 - e.clientY) * 180 / Math.PI + 360) % 360; });
-    var sid = Math.random().toString(16).slice(2, 8).toUpperCase(), t0 = Date.now(), batt = null;
-    if (navigator.getBattery) navigator.getBattery().then(function (b) { batt = b; }).catch(function () {});
-    var tel = splash.querySelector('[data-sp-tel]');
-    function telemetry() {
-      if (!tel || entered) return;
-      var d = new Date(), doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5), tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').split('/').pop().replace(/_/g, ' ');
-      var rows = [['Local', d.toTimeString().slice(0, 8) + (tz ? ' · ' + tz : '')], ['Day', String(doy).padStart(3, '0') + ' / ' + d.getFullYear()], ['Heading', String(Math.round(hdg) % 360).padStart(3, '0') + '°'], ['Session', sid + ' · ' + Math.floor((Date.now() - t0) / 1000) + 's'], ['Display', innerWidth + '×' + innerHeight + ' @' + (window.devicePixelRatio || 1) + 'x'], ['Link', navigator.onLine ? 'online' : 'offline · cached'], ['Power', batt ? Math.round(batt.level * 100) + '%' + (batt.charging ? ' ⚡' : '') : 'mains']];
-      tel.innerHTML = rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('');
-    }
-    telemetry(); var telT = setInterval(function () { if (entered) return clearInterval(telT); telemetry(); }, 1000);
-    (function spin() { if (entered || !rose) return; hdg += ((tgt - hdg + 540) % 360 - 180) * .08; if (hdg < 0) hdg += 360; rose.style.transform = 'rotate(' + (-hdg) + 'deg)'; requestAnimationFrame(spin); })();
-    var tickEl = splash.querySelector('[data-sp-tick]');
-    if (tickEl) { var msg = 'KSAN OS 3.4 ✦ 1337(c) Gambling Lounge: provably fair casino tables, Tongits, Mahjong, Dominoes and a pocket pet ✦ Academics: grades, GPA and counter labs ✦ Garage showroom ✦ KLinux desktop with a simulated security lab ✦ Chess with Stockfish 18 analysis and a coach ✦ KSAN TV ✦ ksh terminal ✦ works offline as an app ✦ '; tickEl.innerHTML = '<span>' + msg + msg + '</span>'; }
-  }
 
   /* ---- top priority panel (fed by ksan-config.js) ---- */
   function renderPriority() {
@@ -316,6 +217,67 @@
     });
   });
 
+  /* ---- grouped nav: click or hover to open, Esc / outside click to close ---- */
+  var navGroups = Array.prototype.slice.call(document.querySelectorAll('.nav-g'));
+  function closeNav(except) { navGroups.forEach(function (g) { if (g !== except) { g.classList.remove('open'); g.querySelector('button').setAttribute('aria-expanded', 'false'); } }); }
+  navGroups.forEach(function (g) {
+    var b = g.querySelector('button');
+    b.addEventListener('click', function (e) { e.stopPropagation(); var o = !g.classList.contains('open'); closeNav(g); g.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); if (o) { var f = g.querySelector('.nav-m a'); if (f && e.detail === 0) f.focus(); } });
+    g.addEventListener('keydown', function (e) {
+      var links = Array.prototype.slice.call(g.querySelectorAll('.nav-m a')), i = links.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (!g.classList.contains('open')) b.click(); (links[i + 1] || links[0]).focus(); }
+      if (e.key === 'ArrowUp' && i > -1) { e.preventDefault(); (links[i - 1] || links[links.length - 1]).focus(); }
+    });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.nav-g')) closeNav(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(); });
+
+  /* ---- Go to… palette (Ctrl K, /, or the search button): every page and a few actions ---- */
+  var PAGES = [];
+  document.querySelectorAll('.nav a').forEach(function (a) { var h = a.getAttribute('href'), b = a.querySelector('b'); PAGES.push({ t: (b || a).textContent.trim(), d: (a.querySelector('small') || {}).textContent || '', h: h, g: (a.closest('.nav-g') ? a.closest('.nav-g').querySelector('button').textContent.trim() : '') }); });
+  var ACTIONS = [{ t: 'Toggle light / dark', d: 'Theme', a: function () { var t = document.querySelector('[data-theme-toggle]'); if (t) t.click(); } }, { t: IS_GUEST ? 'Leave guest mode' : 'Sign out', d: 'Session', a: function () { try { sessionStorage.removeItem('archive-auth'); } catch (e) {} location.href = 'index.html'; } }];
+  var pal = null;
+  function openPalette() {
+    if (pal || !PAGES.length) return;
+    pal = document.createElement('div'); pal.className = 'pal'; pal.setAttribute('role', 'dialog'); pal.setAttribute('aria-label', 'Go to');
+    pal.innerHTML = '<div class="pal-box"><label class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input placeholder="Go to…" aria-label="Search pages" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></label><ul class="pal-l" role="listbox"></ul></div>';
+    document.body.appendChild(pal); document.documentElement.classList.add('pal-open');
+    var inp = pal.querySelector('input'), list = pal.querySelector('.pal-l'), sel = 0, items = [];
+    function score(x, q) { var t = (x.t + ' ' + x.d + ' ' + (x.g || '')).toLowerCase(); if (!q) return 1; if (x.t.toLowerCase().indexOf(q) === 0) return 3; if (t.indexOf(q) > -1) return 2; var i = 0; for (var c = 0; c < t.length && i < q.length; c++) if (t[c] === q[i]) i++; return i === q.length ? 1 : 0; }
+    function draw() {
+      var q = inp.value.trim().toLowerCase();
+      items = PAGES.concat(ACTIONS).map(function (x) { return [score(x, q), x]; }).filter(function (p) { return p[0] > 0; }).sort(function (a, b) { return b[0] - a[0]; }).map(function (p) { return p[1]; });
+      sel = Math.min(sel, Math.max(0, items.length - 1));
+      list.innerHTML = items.length ? items.map(function (x, i) { return '<li role="option" aria-selected="' + (i === sel) + '" data-i="' + i + '"><b>' + x.t.replace(/[<&]/g, '') + '</b><span>' + (x.g ? x.g + ' · ' : '') + x.d + '</span>' + (x.h ? '<i>↵</i>' : '') + '</li>'; }).join('') : '<li class="pal-none">Nothing matches.</li>';
+    }
+    function go(i) { var x = items[i]; if (!x) return; closePalette(); if (x.h) location.href = x.h; else x.a(); }
+    inp.addEventListener('input', function () { sel = 0; draw(); });
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(items.length - 1, sel + 1); draw(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); draw(); }
+      else if (e.key === 'Enter') { e.preventDefault(); go(sel); }
+      else if (e.key === 'Escape') closePalette();
+      var on = list.querySelector('[aria-selected="true"]'); if (on) on.scrollIntoView({ block: 'nearest' });
+    });
+    list.addEventListener('click', function (e) { var li = e.target.closest('[data-i]'); if (li) go(+li.dataset.i); });
+    pal.addEventListener('click', function (e) { if (e.target === pal) closePalette(); });
+    draw(); inp.focus();
+  }
+  function closePalette() { if (!pal) return; pal.remove(); pal = null; document.documentElement.classList.remove('pal-open'); }
+  document.querySelectorAll('[data-goto]').forEach(function (b) { b.addEventListener('click', openPalette); });
+  document.addEventListener('keydown', function (e) {
+    if (document.querySelector('[data-os]')) return;   /* KSAN OS has its own Ctrl K */
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal ? closePalette() : openPalette(); }
+    else if (e.key === '/' && !pal && !e.target.closest('input,textarea,select,[contenteditable]')) { e.preventDefault(); openPalette(); }
+  });
+
+  /* ---- home: greeting and big clock ---- */
+  var hc = document.querySelector('[data-hclock]');
+  if (hc) {
+    var hd = document.querySelector('[data-hdate]'), gr = document.querySelector('[data-greet]');
+    var homeTick = function () { var d = new Date(), h = d.getHours(); hc.textContent = String(h).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); hd.textContent = d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }); gr.textContent = h < 5 ? 'Still up' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
+    homeTick(); setInterval(homeTick, 15000);
+  }
 })();
 
 /* ---------- installable app: offline cache (sw.js) ---------- */
