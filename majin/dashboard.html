@@ -1,0 +1,39 @@
+
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>MAJIN CB</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;background:#0b0f14;color:#e6edf3}
+.w{max-width:520px;margin:0 auto;padding:18px 16px 40px}.top{display:flex;align-items:center;margin-bottom:14px}
+.brand{letter-spacing:.14em;color:#8aa0b4;font-weight:600}.ro{margin-left:auto;font-size:.68em;letter-spacing:.12em;color:#5d7285;border:1px solid #243342;border-radius:10px;padding:3px 8px}
+.hero{background:#111a23;border:1px solid #223140;border-radius:16px;padding:18px;text-align:center}
+.big{font-size:1.6em;font-weight:700;letter-spacing:.06em}.sub{font-size:.8em;color:#7b90a4;margin-top:4px}
+.up{color:#4a8dff}.tr{color:#ffc93c}.dn{color:#2ecc71}.un{color:#ff5a5f}.sb{color:#8aa0b4}
+svg{width:100%;max-width:320px;display:block;margin:10px auto 0}
+.wh{fill:#1b2631;stroke:#33485b;stroke-width:2}.wh.g{fill:#2ecc71;stroke:#8dffb5}.wh.y{fill:#e0b400}.wh.r{fill:#e0343c}
+.wl{fill:#8aa0b4;font-size:11px;text-anchor:middle}
+.leds{display:flex;justify-content:center;gap:16px;margin:12px 0}.c{display:flex;flex-direction:column;align-items:center;font-size:.66em;color:#7b90a4;letter-spacing:.08em}
+.l{width:40px;height:40px;border-radius:50%;background:#1b2631;border:3px solid #2a3a4a;margin-bottom:6px}
+.l.blue{background:#2a6df4;box-shadow:0 0 16px #2a6df4}.l.yellow{background:#e0b400;box-shadow:0 0 16px #e0b400}.l.green{background:#2ecc40;box-shadow:0 0 16px #2ecc40}.l.red{background:#e0343c;box-shadow:0 0 16px #e0343c}
+.card{background:#111a23;border:1px solid #223140;border-radius:16px;overflow:hidden}.r{display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid #1b2733;font-size:.88em}.r:last-child{border:0}
+.n{font-size:.72em;color:#5d7285;text-align:center;margin-top:18px;line-height:1.5}
+</style></head><body><div class="w">
+<div class="top"><div class="brand">M.A.J.I.N CB</div><div class="ro">READ-ONLY</div></div>
+<div class="hero"><div class="big" id="st">--</div><div class="sub" id="sub">connecting...</div></div>
+<svg viewBox="0 0 320 230"><path d="M160 14 L172 70 L292 150 L292 168 L190 150 L184 214 L214 226 L160 218 L106 226 L136 214 L130 150 L28 168 L28 150 L148 70 Z" fill="#1b2a38" stroke="#33485b" stroke-width="2"/>
+<circle class="wh" id="wn" cx="160" cy="104" r="12"/><text class="wl" x="160" y="132">NOSE</text>
+<circle class="wh" id="wl" cx="108" cy="172" r="12"/><text class="wl" x="108" y="200">LEFT</text>
+<circle class="wh" id="wr" cx="212" cy="172" r="12"/><text class="wl" x="212" y="200">RIGHT</text></svg>
+<div class="leds"><div class="c"><div class="l" id="blue"></div>UP</div><div class="c"><div class="l" id="yellow"></div>TRANSIT</div><div class="c"><div class="l" id="green"></div>DOWN</div><div class="c"><div class="l" id="red"></div>UNSAFE</div></div>
+<div class="card"><div class="r"><span>Lever</span><b id="lev">--</b></div><div class="r"><span>Power switch</span><b id="pw">--</b></div>
+<div class="r"><span>Left sensor</span><b id="sl">--</b></div><div class="r"><span>Right sensor</span><b id="sr">--</b></div>
+<div class="r"><span>Fault inject</span><b id="fa">--</b></div><div class="r"><span>Touch screen (U2)</span><b id="u2">--</b></div></div>
+<div class="n">This page only reads. The gear moves with the lever on the controller (or the touch screen).<br>Camera: join WiFi "MAJIN-CAM" and open http://192.168.4.1/</div>
+</div><script>
+const $=i=>document.getElementById(i);
+async function p(){try{const s=await(await fetch('/status',{cache:'no-store'})).json();
+const m={UP:['GEAR UP','up','Lever is UP'],MOVING:['IN TRANSIT','tr','Gear moving'],DOWN:['DOWN AND LOCKED','dn','Both switches confirm'],UNSAFE:['UNSAFE','un','Gear not confirmed down'],STANDBY:['STANDBY','sb','Power switch is OFF']}[s.state]||['--','',''];
+$('st').textContent=m[0];$('st').className='big '+m[1];$('sub').textContent=m[2];
+['blue','yellow','green','red'].forEach(k=>$(k).className='l'+(s[k]?' '+k:''));
+const w=(id,on)=>$(id).setAttribute('class','wh'+(on?' g':(s.yellow?' y':(s.red?' r':''))));w('wn',s.greenN);w('wl',s.greenL);w('wr',s.greenR);
+$('lev').textContent=s.lever;$('pw').textContent=s.power?'ON':'OFF';$('sl').textContent=s.sensL?'confirmed':'not confirmed';$('sr').textContent=s.sensR?'confirmed':'not confirmed';
+$('fa').textContent=s.fault?'ACTIVE':'off';$('u2').textContent=s.u2?'linked':'not linked';}catch(e){$('sub').textContent='hub offline';}setTimeout(p,250);}p();
+</script></body></html>

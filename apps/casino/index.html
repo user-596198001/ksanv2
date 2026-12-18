@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="KSAN 1337© Lounge: provably fair casino tables, Tongits, Mahjong, Dominoes and a pet game, with play chips.">
+  <meta name="theme-color" content="#0c0b0d">
+  <title>1337© Lounge — KSAN</title>
+  <script>try{var a=sessionStorage.getItem('archive-auth');if(a!=='1'&&a!=='guest')location.replace('../../index.html');if(a==='guest')document.documentElement.dataset.guest='1'}catch(e){}</script>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+  <link rel="stylesheet" href="casino.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the tables</a>
+
+  <header class="kc-top">
+    <a class="kc-brand" href="../../desktop.html" aria-label="KSAN desktop"><img src="assets/icons/logo.svg" alt=""><span>ksan</span></a>
+    <nav class="kc-site" aria-label="Main">
+      <a href="../../desktop.html">Home</a>
+      <a href="../../journal.html">Journal</a>
+      <a href="../../projects.html" data-g>Projects</a>
+      <a href="../../garage.html">Garage</a>
+      <a href="../../academics.html">Academics</a>
+      <a href="../../os.html">OS</a>
+      <a href="../../klinux.html">KLinux</a>
+      <a href="index.html" aria-current="page" data-g><span class="wm"><b>1337</b><sup><b>©</b></sup>&thinsp;Lounge</span></a>
+      <a href="../../chess.html" data-g data-gonly>Chess</a>
+      <a href="../../guest.html" data-g data-gonly>Guest home</a>
+    </nav>
+  </header>
+
+  <div class="kc-room">
+    <nav class="kc-tabs" aria-label="Tables">
+      <a href="#" data-nav="lobby">Lobby</a>
+      <a href="#blackjack" data-nav="blackjack">Blackjack</a>
+      <a href="#baccarat" data-nav="baccarat">Baccarat</a>
+      <a href="#roulette" data-nav="roulette">Roulette</a>
+      <a href="#slots" data-nav="slots">Slots</a>
+      <a href="#plinko" data-nav="plinko">Plinko</a>
+      <a href="#tongits" data-nav="tongits">Tongits</a>
+      <a href="#mahjong" data-nav="mahjong">Mahjong</a>
+      <a href="#dominoes" data-nav="dominoes">Dominoes</a>
+      <a href="#pet" data-nav="pet">Byte</a>
+    </nav>
+    <div class="kc-wallet">
+      <span class="kc-low" data-low hidden>Out of chips <button type="button" class="kc-btn sm gold" data-refill>Refill</button></span>
+      <button type="button" class="kc-who" data-who aria-label="Switch player"></button>
+      <span class="kc-bal" data-bal aria-live="polite" title="Play chips — no cash value"></span>
+      <button type="button" class="kc-ib" data-fair aria-label="Fairness and seeds" title="Fairness">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+      </button>
+      <button type="button" class="kc-ib" data-stats aria-label="Statistics" title="Statistics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      </button>
+      <button type="button" class="kc-ib" data-lbtn aria-label="Leaderboard" title="Leaderboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>
+      </button>
+      <button type="button" class="kc-ib" data-mute aria-label="Sound on or off" title="Sound"></button>
+    </div>
+  </div>
+
+  <main id="main" data-stage></main>
+
+  <div class="kc-drawer" data-drawer hidden role="dialog" aria-modal="true" aria-labelledby="kc-dt">
+    <section>
+      <header><h2 id="kc-dt" data-dtitle></h2><button type="button" class="kc-ib" data-dclose aria-label="Close">✕</button></header>
+      <div data-dbody></div>
+    </section>
+  </div>
+  <div class="kc-toasts" data-toasts aria-live="polite"></div>
+
+  <script src="components/wallet.js"></script>
+  <script src="components/betting.js"></script>
+  <script src="components/animations.js"></script>
+  <script src="components/statistics.js"></script>
+  <script src="components/leaderboard.js"></script>
+  <script src="casino.js"></script>
+  <script src="games/blackjack.js"></script>
+  <script src="games/baccarat.js"></script>
+  <script src="games/roulette.js"></script>
+  <script src="games/slots.js"></script>
+  <script src="games/plinko.js"></script>
+  <script src="games/tongits.js"></script>
+  <script src="games/mahjong.js"></script>
+  <script src="games/dominoes.js"></script>
+  <script src="games/pet.js"></script>
+<script>if(document.documentElement.dataset.guest)document.querySelector('.kc-brand').href='../../guest.html';</script>
+</body>
+</html>
